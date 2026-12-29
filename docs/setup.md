@@ -27,10 +27,6 @@ In the GitHub repository, open Settings, then Secrets and variables, then Action
 update profiles set is_lead = true where nickname = 'their nickname';
 ```
 
-A lead can advise on stuck words in their own languages. There is no screen for this yet, so run it as SQL:
+**Do this for at least one person in each language before you invite others.** No word can be accepted until a language has someone trusted.
 
-```sql
-select t.id, c.headword, t.lang from tasks t join concepts c on c.id = t.concept_id where t.state = 'stuck';
-```
-
-The `unstick` function must be called by the signed-in lead.
+Leads get a Lead page in the app. There they can trust people they know, pause accounts, look at unusual pairs and give advice on words people can't agree on.

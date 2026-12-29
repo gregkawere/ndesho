@@ -7,9 +7,15 @@ This guide needs Shona and Ndebele versions. Fluent speakers are welcome to writ
 1. **Answer.** You get an English word and its meaning. Type the translation for that meaning only, and record yourself saying it. You can't see other answers yet.
 2. **Compare.** If the three answers differ, you see them all. Pick the best one, tick any others that are also correct, and explain yourself if you stand alone.
 3. **Check.** When three people agree, each checks the text and listens to the recordings.
-4. **Accepted.** The word enters the dictionary and everyone earns points.
+4. **Accepted.** If none of you is a trusted translator yet, one takes a last look first. Then the word enters the dictionary and everyone earns points.
 
 If people still disagree after two rounds, two more translators join. If that fails, a language lead gives advice.
+
+## Checking other people's words
+
+Sometimes you are asked whether a finished translation is correct. Read it carefully and say no if it's wrong. Some of these contain mistakes we already know about, to make sure people are really checking. Missing several pauses your account until a language lead has looked at it. One slip does no harm.
+
+You become a trusted translator after 14 days, 50 accepted words and good results on these checks. A language lead can also choose to trust you.
 
 ## Writing a good translation
 

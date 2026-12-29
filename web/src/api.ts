@@ -1,12 +1,15 @@
 export type Lang = 'sn' | 'nd'
 export const LANGS: Record<Lang, string> = { sn: 'Shona', nd: 'Ndebele' }
 
-export type Me = { nickname: string; isLead: boolean; showOnBoard: boolean; langs: Lang[]; points: number }
+export type Me = { nickname: string; isLead: boolean; held: string | null; showOnBoard: boolean; langs: Lang[]; points: number }
 export type Need = 'answer' | 'compare' | 'check' | 'record' | 'wait' | 'done' | 'none'
 export type Card = {
   id: number; lang: Lang; state: string; round: number; headword: string; pos: string; gloss: string
   topic: string; needed: number; answered: number
 }
+/** A finished word to look over: a final check or a spot check. The app cannot tell which. */
+export type Review = Pick<Card, 'id' | 'lang' | 'headword' | 'pos' | 'gloss' | 'topic'> & { kind: 'review'; text: string; path: string | null }
+export type Next = (Card & { kind: 'word' }) | Review
 export type Answer = {
   who: number; mine: boolean; text: string; norm: string; pronunciation: string | null; dialect: string | null
   nounClass: string | null; note: string | null; supports: string[]
@@ -18,7 +21,8 @@ export type Candidate = {
 }
 export type Task = Card & {
   need: Need; answers: Answer[]; candidates: Candidate[]
-  comments: { who: number; mine: boolean; round: number; body: string }[]
+  awaitingTrusted: boolean
+  comments: { who: number | null; mine: boolean; round: number; body: string }[]
 }
 export type Progress = { lang: Lang; name: string; total: number; accepted: number; inProgress: number; people: number }
 export type BoardRow = { nickname: string; points: number; words: number; me: boolean | null }

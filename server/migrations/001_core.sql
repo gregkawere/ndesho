@@ -14,6 +14,9 @@ create table profiles (
   kind text not null default 'person' check (kind in ('person', 'agent')),
   is_lead boolean not null default false,
   blocked boolean not null default false,
+  held_reason text,                    -- set while an account is paused
+  resumed_at timestamptz,
+  email_key text unique,               -- a hash, so one inbox gets one account
   show_on_board boolean not null default true,
   accepted_terms_at timestamptz not null default now(),
   created_at timestamptz not null default now()
@@ -154,6 +157,52 @@ create table points (
   primary key (user_id, entry_id, kind)
 );
 
+-- Used by the rules in 004_trust.sql.
+create table trusted_people (
+  user_id uuid references profiles (id) on delete cascade,
+  lang text references languages (code),
+  added_by uuid references profiles (id) on delete set null,
+  primary key (user_id, lang)
+);
+
+-- Agreed by three people, none of them trusted yet.
+create table final_queue (
+  task_id bigint references tasks (id) on delete cascade,
+  norm text not null,
+  recording_id bigint not null references recordings (id) on delete cascade,
+  added_at timestamptz not null default now(),
+  primary key (task_id, norm)
+);
+
+-- Final checks (expected is null) and spot checks (expected is the right reply).
+create table reviews (
+  id bigint generated always as identity primary key,
+  user_id uuid not null references profiles (id) on delete cascade,
+  lang text not null references languages (code),
+  concept_id text not null references concepts (id),
+  task_id bigint references tasks (id) on delete cascade,
+  entry_id bigint references entries (id) on delete cascade,
+  norm text not null,
+  text text not null,
+  recording_id bigint references recordings (id) on delete set null,
+  expected boolean,
+  verdict boolean,
+  reason text,
+  created_at timestamptz not null default now(),
+  answered_at timestamptz
+);
+create index reviews_user on reviews (user_id, lang, created_at);
+
+create table lead_log (
+  id bigint generated always as identity primary key,
+  lead uuid references profiles (id) on delete set null,
+  target uuid references profiles (id) on delete cascade,
+  lang text not null,
+  action text not null,
+  reason text,
+  at timestamptz not null default now()
+);
+
 -- ---------------------------------------------------------------- helpers
 
 -- Ignores capitals, spacing and sentence punctuation. Keeps the apostrophe,
@@ -181,6 +230,9 @@ begin
   if p.id is null then raise exception 'Please sign in and choose a nickname first.'; end if;
   if p.kind <> 'person' then raise exception 'Agents cannot translate, vote or approve.'; end if;
   if p.blocked then raise exception 'This account is blocked.'; end if;
+  if p.held_reason is not null then
+    raise exception 'Your account is paused until a language lead has looked at it. Reason: %.', p.held_reason;
+  end if;
   return p.id;
 end $$;
 
@@ -228,6 +280,7 @@ declare t tasks;
 begin
   select * into t from tasks where id = p_task;
   delete from confirmations where task_id = p_task;
+  delete from final_queue where task_id = p_task;
   if t.rounds_used < 2 then
     update tasks set round = round + 1, rounds_used = rounds_used + 1 where id = p_task;
     perform set_state(p_task, 'comparing');
@@ -260,22 +313,15 @@ end $$;
 -- cannot hold up a word.
 create function release_stale(p_lang text) returns void
 language plpgsql security definer set search_path = public, pg_temp as $$
-declare t tasks;
+declare t tasks; u uuid;
 begin
   for t in select * from tasks where lang = p_lang and state in ('comparing', 'cross_checking')
-           and state_since < now() - interval '7 days' limit 20 for update skip locked
+           and state_since < now() - interval '7 days' order by id limit 20 for update skip locked
   loop
-    update submissions s set active = false
-    where s.task_id = t.id and s.active and task_need(t.id, s.author) in ('compare', 'check', 'record');
-    if found then
-      delete from supports u using submissions s
-        where u.task_id = t.id and s.task_id = t.id and s.author = u.user_id and not s.active;
-      delete from confirmations c using submissions s
-        where c.task_id = t.id and s.task_id = t.id and s.author = c.reviewer and not s.active;
-      delete from assignments a using submissions s
-        where a.task_id = t.id and s.task_id = t.id and s.author = a.user_id and not s.active;
-      perform set_state(t.id, 'answering');
-    end if;
+    for u in select author from submissions s where s.task_id = t.id and s.active
+             and task_need(t.id, s.author) in ('compare', 'check', 'record') loop
+      perform vacate(t.id, u);
+    end loop;
   end loop;
 end $$;
 
@@ -374,7 +420,15 @@ begin
         and (select count(*) from voice_reviews v where v.recording_id = r.id and v.ok) >= 2
       order by (select count(*) from voice_reviews v where v.recording_id = r.id and not v.ok), r.may_publish desc, r.id
       limit 1;
-    if rec is not null then perform accept_candidate(p_task, c, rec); end if;
+    if rec is null then continue; end if;
+    if exists (select 1 from confirmations k join tasks t on t.id = k.task_id
+               where k.task_id = p_task and k.norm = c and is_trusted(k.reviewer, t.lang)) then
+      delete from final_queue where task_id = p_task and norm = c;
+      perform accept_candidate(p_task, c, rec);
+    else
+      insert into final_queue (task_id, norm, recording_id) values (p_task, c, rec)
+        on conflict (task_id, norm) do update set recording_id = excluded.recording_id;
+    end if;
   end loop;
   if not exists (select 1 from open_candidates(p_task)) then
     perform set_state(p_task, 'accepted');
@@ -385,7 +439,7 @@ end $$;
 
 create function me() returns jsonb
 language sql stable security definer set search_path = public, pg_temp as $$
-  select jsonb_build_object('nickname', p.nickname, 'isLead', p.is_lead, 'showOnBoard', p.show_on_board,
+  select jsonb_build_object('nickname', p.nickname, 'isLead', p.is_lead, 'held', p.held_reason, 'showOnBoard', p.show_on_board,
     'langs', (select coalesce(jsonb_agg(lang order by lang), '[]') from profile_languages where user_id = p.id),
     'points', (select coalesce(sum(amount), 0) from points where user_id = p.id))
   from profiles p where p.id = auth.uid()
@@ -402,9 +456,14 @@ begin
     raise exception 'Choose a nickname of 2 to 30 characters.';
   end if;
   begin
-    insert into profiles (id, nickname, show_on_board) values (auth.uid(), p_nickname, p_show)
+    insert into profiles (id, nickname, show_on_board, email_key)
+      values (auth.uid(), p_nickname, p_show, (select email_key(email) from auth.users where id = auth.uid()))
       on conflict (id) do update set nickname = excluded.nickname, show_on_board = excluded.show_on_board;
   exception when unique_violation then
+    if exists (select 1 from profiles p join auth.users a on a.id = auth.uid()
+               where p.id <> a.id and p.email_key = email_key(a.email)) then
+      raise exception 'This email address already has an account. Sign in the way you did before.';
+    end if;
     raise exception 'That nickname is taken. Try another.';
   end;
   delete from profile_languages where user_id = auth.uid();
@@ -424,7 +483,7 @@ $$;
 -- for friends to arrange to approve each other.
 create function next_task(p_lang text) returns jsonb
 language plpgsql security definer set search_path = public, pg_temp as $$
-declare u uuid := current_person(); pick bigint; done_today int; cap int;
+declare u uuid := current_person(); pick bigint; done_today int; cap int; review jsonb; avoid uuid[];
 begin
   if not exists (select 1 from profile_languages where user_id = u and lang = p_lang) then
     raise exception 'Add this language to your profile first.';
@@ -434,12 +493,16 @@ begin
   select a.task_id into pick from assignments a join tasks t on t.id = a.task_id
     where a.user_id = u and not a.skipped and a.expires_at > now() and t.lang = p_lang
       and t.state = 'answering' and not is_participant(t.id, u) limit 1;
-  if pick is not null then return task_card(pick); end if;
+  if pick is not null then return task_card(pick) || '{"kind": "word"}'; end if;
+
+  review := next_review(u, p_lang);
+  if review is not null then return review; end if;
 
   select count(*) into done_today from submissions where author = u and created_at > now() - interval '1 day';
   select case when created_at > now() - interval '7 days' then 100 else 500 end into cap from profiles where id = u;
   if done_today >= cap then raise exception 'You have reached today''s limit of % words. Thank you! Come back tomorrow.', cap; end if;
 
+  avoid := overshared(u, p_lang);
   select id into pick from (
     select t.id, c.priority,
       (select count(*) from submissions s where s.task_id = t.id and s.active) as answered,
@@ -449,13 +512,14 @@ begin
     where t.lang = p_lang and t.state = 'answering'
       and not exists (select 1 from submissions s where s.task_id = t.id and s.author = u)
       and not exists (select 1 from assignments a where a.task_id = t.id and a.user_id = u and a.skipped)
+      and not exists (select 1 from submissions s where s.task_id = t.id and s.active and s.author = any(avoid))
   ) q where answered + held < needed
   order by (answered > 0) desc, priority / 20, random() limit 1;
   if pick is null then return null; end if;
 
   insert into assignments (task_id, user_id) values (pick, u)
     on conflict (task_id, user_id) do update set expires_at = now() + interval '1 hour';
-  return task_card(pick);
+  return task_card(pick) || '{"kind": "word"}';
 end $$;
 
 create function skip_task(p_task bigint) returns void
@@ -604,9 +668,10 @@ begin
       from (select s.*, row_number() over (order by s.id) as who from submissions s where s.task_id = p_task and s.active) a
       where a.author = u or open),
     'comments', (select coalesce(jsonb_agg(jsonb_build_object('who', w.who, 'mine', c.author = u, 'round', c.round, 'body', c.body) order by c.id), '[]')
-      from comments c join (select author, row_number() over (order by id) as who from submissions
+      from comments c left join (select author, row_number() over (order by id) as who from submissions
                             where task_id = p_task and active) w on w.author = c.author
       where c.task_id = p_task and open),
+    'awaitingTrusted', mine and exists (select 1 from final_queue f where f.task_id = p_task),
     'candidates', (select coalesce(jsonb_agg(jsonb_build_object(
         'norm', g.norm, 'people', g.people,
         'text', coalesce((select mode() within group (order by s.text) from submissions s where s.task_id = p_task and s.active and s.norm = g.norm), g.norm),
@@ -644,10 +709,20 @@ begin
     raise exception 'You have reached today''s limit of 10 reports.';
   end if;
   insert into reports (entry_id, reporter, reason) values (p_entry, u, p_reason) on conflict do nothing;
-  if (select count(*) from reports where entry_id = p_entry) >= 2 then
+  perform reopen_if_reported(p_entry);
+end $$;
+
+-- Two reports send an entry back to the start. Its old version stays on record.
+create function reopen_if_reported(p_entry bigint) returns void
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare e entries;
+begin
+  select * into e from entries where id = p_entry and active;
+  if e.id is not null and (select count(*) from reports where entry_id = p_entry) >= 2 then
     update entries set active = false where id = p_entry;
     delete from supports where task_id = e.task_id;
     delete from confirmations where task_id = e.task_id;
+    delete from final_queue where task_id = e.task_id;
     delete from assignments where task_id = e.task_id;
     delete from submissions where task_id = e.task_id;
     update recordings set active = false where task_id = e.task_id;
@@ -712,6 +787,8 @@ language sql stable security definer set search_path = public, pg_temp as $$
   select exists (select 1 from recordings r join tasks t on t.id = r.task_id
     where r.path = p_path and (r.speaker = auth.uid()
       or (r.active and t.state <> 'answering' and is_participant(t.id, auth.uid()))))
+    or exists (select 1 from reviews v join recordings r on r.id = v.recording_id
+      where r.path = p_path and v.user_id = auth.uid() and v.verdict is null)
 $$;
 
 -- ------------------------------------------------------------- permissions

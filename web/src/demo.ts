@@ -3,6 +3,7 @@
 import { PGlite } from '@electric-sql/pglite'
 import shim from '../../server/shim/supabase.sql?raw'
 import core from '../../server/migrations/001_core.sql?raw'
+import trust from '../../server/migrations/004_trust.sql?raw'
 import words from '../../packs/core/words.txt?raw'
 import { parseWords, seedSql } from '../../server/words.mjs'
 import type { Backend } from './api'
@@ -12,18 +13,20 @@ const PEOPLE = ['Tariro', 'Themba', 'Rudo', 'Sipho', 'Chipo'].map((name, i) => (
 
 export async function demo(): Promise<Backend> {
   // Progress stays on this device. Where storage is blocked it lasts until the page closes.
-  const db = await PGlite.create('idb://ndesho-demo-1').catch(() => PGlite.create())
+  const db = await PGlite.create('idb://ndesho-demo-2').catch(() => PGlite.create())
   const ready = await db.query<{ t: string | null }>(`select to_regclass('public.demo_clips')::text as t`)
   if (!ready.rows[0].t) {
     await db.transaction(async (tx) => {
       await tx.exec(shim)
       await tx.exec(core)
+      await tx.exec(trust)
       await tx.exec(seedSql(parseWords(words)))
       for (const p of PEOPLE) {
         await tx.query('insert into auth.users (id) values ($1)', [p.id])
         await tx.query('insert into profiles (id, nickname) values ($1, $2)', [p.id, p.name])
         await tx.query(`insert into profile_languages values ($1, 'sn'), ($1, 'nd')`, [p.id])
       }
+      await tx.query('update profiles set is_lead = true where id = $1', [PEOPLE[0].id])
       await tx.exec('create table demo_clips (path text primary key, data text not null)')
     })
   }

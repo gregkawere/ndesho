@@ -11,6 +11,7 @@ async function build() {
   await db.exec(sql('migrations/001_core.sql'))
   await db.exec(sql('migrations/002_storage.sql'))
   await db.exec(sql('migrations/003_release.sql'))
+  await db.exec(sql('migrations/004_trust.sql'))
   return db.dumpDataDir('none')
 }
 
@@ -69,7 +70,11 @@ export class Person {
   }
 }
 
-export const people = (db: PGlite, n: number) =>
-  Promise.all(Array.from({ length: n }, (_, i) => Person.join(db, `person${i + 1}`)))
+/** The first person is trusted, as a known member would be, unless told otherwise. */
+export async function people(db: PGlite, n: number, trustFirst = true) {
+  const all = await Promise.all(Array.from({ length: n }, (_, i) => Person.join(db, `person${i + 1}`)))
+  if (trustFirst) await db.query(`insert into trusted_people values ($1, 'sn')`, [all[0].id])
+  return all
+}
 
 export const one = async (db: PGlite, q: string) => Object.values((await db.query<any>(q)).rows[0])[0] as any

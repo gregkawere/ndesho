@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react'
-import { type Answer, type Candidate, type Card, type Clip, LANGS, type Task } from './api'
+import { type Answer, type Candidate, type Card, type Clip, LANGS, type Review, type Task } from './api'
 import { Recorder, type Take } from './Recorder'
 import { Chevrons, Problem, useAction, useApp, useLoad } from './ui'
 import { store } from './store'
 
 const DIALECTS = { sn: ['Zezuru', 'Karanga', 'Manyika', 'Korekore'], nd: [] as string[] }
 
-const Word = ({ t }: { t: Card }) => (
+const Word = ({ t }: { t: Pick<Card, 'pos' | 'lang' | 'headword' | 'gloss'> }) => (
   <header className="word">
     <p className="kind">{t.pos}, English to {LANGS[t.lang]}</p>
     <h1>{t.headword}</h1>
@@ -112,7 +112,7 @@ const Details = ({ a }: { a: Answer }) => {
 const Talk = ({ t }: { t: Task }) => t.comments.length ? (
   <section className="talk">
     <h2>What people said</h2>
-    {t.comments.map((c, i) => <p key={i}><b>{c.mine ? 'You' : `Translator ${c.who}`}</b> {c.body}</p>)}
+    {t.comments.map((c, i) => <p key={i}><b>{c.mine ? 'You' : c.who ? `Translator ${c.who}` : 'Checker'}</b> {c.body}</p>)}
   </section>
 ) : null
 
@@ -176,7 +176,45 @@ function Compare({ t, update, reload }: Step) {
   )
 }
 
-function Listen({ clip, n, verdict, onVerdict }: { clip: Clip; n: number; verdict: boolean | null; onVerdict: (v: boolean) => void }) {
+/** Looks over a word this person did not work on. */
+export function ReviewView({ r, onNext }: { r: Review; onNext: () => void }) {
+  const { api, refreshMe } = useApp()
+  const { busy, error, run } = useAction()
+  const [voice, setVoice] = useState<boolean | null>(null)
+  const [wrong, setWrong] = useState(false)
+  const [reason, setReason] = useState('')
+  const send = (ok: boolean) => run(async () => {
+    await api.rpc('answer_review', { p_review: r.id, p_ok: ok, p_voice_ok: voice ?? true, p_reason: ok ? null : reason })
+    refreshMe()
+    onNext()
+  })
+  return (
+    <article>
+      <Word t={r} />
+      <p className="lead">Is this translation correct?</p>
+      <p className="result" lang={r.lang}>{r.text}</p>
+      {r.path && <Listen clip={{ path: r.path }} n={1} verdict={voice} onVerdict={setVoice} />}
+      <p className="hint">Read it carefully. Some of these checks contain mistakes we already know about.</p>
+      {wrong ? (
+        <form onSubmit={(e) => { e.preventDefault(); void send(false) }}>
+          <label className="field"><span>What is wrong?</span><textarea value={reason} onChange={(e) => setReason(e.target.value)} required maxLength={1000} /></label>
+          <Problem>{error}</Problem>
+          <div className="actions"><button className="main bad" disabled={busy}>Send</button><button type="button" onClick={() => setWrong(false)}>Cancel</button></div>
+        </form>
+      ) : (
+        <>
+          <Problem>{error}</Problem>
+          <div className="actions">
+            <button className="main" disabled={busy || (!!r.path && voice === null)} onClick={() => send(true)}>Translation is correct</button>
+            <button disabled={busy} onClick={() => setWrong(true)}>Something is wrong</button>
+          </div>
+        </>
+      )}
+    </article>
+  )
+}
+
+function Listen({ clip, n, verdict, onVerdict }: { clip: Pick<Clip, 'path'>; n: number; verdict: boolean | null; onVerdict: (v: boolean) => void }) {
   const { api } = useApp()
   const { data: url, error } = useLoad(() => api.clipUrl(clip.path), [api, clip.path])
   const [heard, setHeard] = useState(verdict !== null)
@@ -271,7 +309,7 @@ function Status({ t, onNext, onHome }: { t: Task; update: (t: Task) => void; onN
           <p className="lead">{{
             answering: 'Sent. Other answers stay hidden until enough people have replied.',
             comparing: 'Sent. Waiting for the others to compare the answers.',
-            cross_checking: 'Done for now. Waiting for the others to check it.',
+            cross_checking: t.awaitingTrusted ? 'All three of you agree. A trusted translator will take a last look.' : 'Done for now. Waiting for the others to check it.',
             stuck: 'People could not agree, so a language lead will give advice.',
           }[t.state]}</p></>
       )}

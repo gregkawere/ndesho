@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
-import { type Backend, type BoardRow, type Card, connect, type Entry, type Lang, LANGS, type Me, type Need, type Progress } from './api'
-import { TaskView } from './TaskView'
+import { type Backend, type BoardRow, type Card, connect, type Entry, type Lang, LANGS, type Me, type Need, type Next, type Progress, type Review } from './api'
+import { Lead } from './Lead'
+import { ReviewView, TaskView } from './TaskView'
 import { Chevrons, Ctx, Problem, useAction, useApp, useLoad } from './ui'
 import { store } from './store'
 
@@ -86,7 +87,7 @@ function Join({ api, me, onDone }: { api: Backend; me?: Me; onDone: (me: Me) => 
   )
 }
 
-type Tab = 'home' | 'words' | 'board' | 'you'
+type Tab = 'home' | 'words' | 'board' | 'you' | 'lead'
 const TABS: [Tab, string][] = [['home', 'Translate'], ['words', 'Dictionary'], ['board', 'Leaderboard'], ['you', 'You']]
 
 function Home() {
@@ -94,24 +95,26 @@ function Home() {
   const [tab, setTab] = useState<Tab>('home')
   const [task, setTask] = useState<number | null>(null)
   const [chosen, setLang] = useState<Lang>((store.get('lang') as Lang) ?? (me.langs.includes('sn') ? 'sn' : 'nd'))
-  const lang = me.langs.includes(chosen) || tab !== 'home' ? chosen : me.langs[0]
+  const lang = me.langs.includes(chosen) || (tab !== 'home' && tab !== 'lead') ? chosen : me.langs[0]
   const pick = (l: Lang) => { setLang(l); store.set('lang', l) }
-  const go = (t: Tab) => { setTask(null); setTab(t) }
-  const langs = (Object.keys(LANGS) as Lang[]).filter((l) => tab !== 'home' || me.langs.includes(l))
+  const [visit, setVisit] = useState(0) // tapping Translate again leaves an open review
+  const go = (t: Tab) => { setTask(null); setTab(t); setVisit(visit + 1) }
+  const langs = (Object.keys(LANGS) as Lang[]).filter((l) => (tab !== 'home' && tab !== 'lead') || me.langs.includes(l))
   return (
     <>
       <nav>
-        {TABS.map(([t, label]) => <button key={t} aria-current={tab === t ? 'page' : undefined} onClick={() => go(t)}>{label}</button>)}
+        {[...TABS, ...(me.isLead ? [['lead', 'Lead'] as [Tab, string]] : [])].map(([t, label]) => <button key={t} aria-current={tab === t ? 'page' : undefined} onClick={() => go(t)}>{label}</button>)}
       </nav>
       {!task && tab !== 'you' && langs.length > 1 && (
         <div className="langs" role="group" aria-label="Language">
           {langs.map((l) => <button key={l} aria-pressed={l === lang} onClick={() => pick(l)}>{LANGS[l]}</button>)}
         </div>
       )}
-      {tab === 'home' && <Translate lang={lang} task={task} setTask={setTask} />}
+      {tab === 'home' && <Translate key={visit} lang={lang} task={task} setTask={setTask} />}
       {tab === 'words' && <Words lang={lang} />}
       {tab === 'board' && <Board lang={lang} />}
       {tab === 'you' && <You />}
+      {tab === 'lead' && <Lead key={lang} lang={lang} />}
     </>
   )
 }
@@ -122,13 +125,16 @@ function Translate({ lang, task, setTask }: { lang: Lang; task: number | null; s
   const { api, me } = useApp()
   const { busy, error, run } = useAction()
   const [none, setNone] = useState(false)
+  const [review, setReview] = useState<Review | null>(null)
   const tasks = useLoad(() => api.rpc<(Card & { need: Need; text: string })[]>('my_tasks'), [api, task])
   const progress = useLoad(() => api.rpc<Progress[]>('progress'), [api, task])
   const next = () => run(async () => {
-    const card = await api.rpc<Card | null>('next_task', { p_lang: lang })
+    const card = await api.rpc<Next | null>('next_task', { p_lang: lang })
     setNone(!card)
-    setTask(card?.id ?? null)
+    setReview(card?.kind === 'review' ? card : null)
+    setTask(card?.kind === 'word' ? card.id : null)
   })
+  if (review?.lang === lang) return <><Problem>{error}</Problem><ReviewView key={review.id} r={review} onNext={next} /></>
   if (task) return <><Problem>{error}</Problem><TaskView key={task} id={task} onNext={next} onHome={() => setTask(null)} /></>
 
   const here = tasks.data?.filter((t) => t.lang === lang) ?? []
@@ -137,13 +143,14 @@ function Translate({ lang, task, setTask }: { lang: Lang; task: number | null; s
   return (
     <section>
       <h1>{waiting.length ? `${waiting.length} ${waiting.length === 1 ? 'word needs' : 'words need'} you` : `Hello, ${me.nickname}`}</h1>
-      <Problem>{error || tasks.error}</Problem>
+      <Problem>{error || (!me.held && tasks.error)}</Problem>
       {waiting.length > 0 && (
         <ul className="list">
           {waiting.map((t) => <li key={t.id}><button onClick={() => setTask(t.id)}><b>{t.headword}</b><span>{NEEDS[t.need]}</span></button></li>)}
         </ul>
       )}
-      <div className="actions"><button className="main" disabled={busy} onClick={next}>{busy ? 'Finding a word…' : 'Translate a new word'}</button></div>
+      {me.held && <Problem>Your account is paused until a language lead has looked at it. Reason: {me.held}.</Problem>}
+      <div className="actions"><button className="main" disabled={busy || !!me.held} onClick={next}>{busy ? 'Finding a word…' : 'Translate a new word'}</button></div>
       {none && <p className="lead" role="status">There are no new {LANGS[lang]} words for you right now. Come back when others have answered.</p>}
       {p && (
         <div className="progress">

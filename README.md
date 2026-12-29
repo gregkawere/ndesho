@@ -28,7 +28,8 @@ Open the address it prints. With no server configured, the app runs a **demo** o
 | Public site, dictionary search, downloads, nightly update | Working, empty until translators start |
 | Hugging Face copy, published recordings | Planned |
 | Dataset imports, Bible verse matching, agent teams | Planned |
-| Hidden test items for reviewers, collusion checks | Not built, needed before launch |
+| Trusted approvers, spot checks, one account per inbox, unusual-pair alerts, lead page | Working |
+| Deleting your own data in the app, full security audit | Needed before launch |
 
 ## Documentation
 

@@ -42,7 +42,8 @@ stateDiagram-v2
 An entry is accepted only when:
 
 - at least three different people back that spelling and have each approved it, and
-- a recording of it has been approved by two people other than the speaker.
+- a recording of it has been approved by two people other than the speaker, and
+- one of the approvers is trusted. If none of the three is, a trusted person who did not take part checks it as well.
 
 Two correct answers can both be accepted. Each needs its own three approvals and recording. Capitals, spacing and sentence punctuation are ignored when comparing. The apostrophe is not.
 
@@ -55,6 +56,8 @@ If someone stops responding for seven days, their seat goes to another person.
 | Rules live in database functions | Nothing can skip a step: not the app, a script or an agent. Tables have no direct access at all |
 | Words are handed out, not chosen | Makes it harder for friends to approve each other |
 | Answers are hidden at first and shown without names | People don't copy or follow a well-known contributor |
+| Every entry needs one trusted approver | Three new accounts can't fill the dictionary by themselves |
+| Spot checks and final checks look the same | Nobody can be careful only when it counts |
 | Points come only on acceptance | Rushing earns nothing |
 | Agents can't answer, vote or approve | People stay responsible for every entry. Agents will be able to propose and flag |
 | Email link or Google sign-in | The project never handles passwords |
@@ -71,6 +74,8 @@ If someone stops responding for seven days, their seat goes to another person.
 | `submit_answer`, `add_recording` | First answer and voice |
 | `respond` | Compare step |
 | `cross_check` | Approve text and recordings, or send back |
+| `answer_review` | Final check or spot check of a finished word |
+| `lead_overview`, `lead_action` | Language lead's page |
 | `report_entry` | Report a mistake |
 | `unstick` | Language lead's advice on a stuck word |
 | `progress`, `leaderboard`, `accepted_entries`, `release_entries` | Public, no sign-in |

@@ -120,7 +120,7 @@ test('practice writes a file and sends nothing', async () => {
   settle({ provider: 'compatible', name: 'local', url: `${base}/v1` })
   const { out } = await start('--practice')
   expect(out).toContain('Nothing was sent')
-  expect(JSON.parse(readFileSync(join(dir, 'practice.json'), 'utf8'))).toContainEqual({ word: 'word1', meaning: 'm', suggestion: 't1', note: '' })
+  expect(JSON.parse(readFileSync(join(dir, 'practice.json'), 'utf8'))).toContainEqual({ language: 'sn', word: 'word1', meaning: 'm', suggestion: 't1', note: '' })
   expect(await one(db, 'select count(*)::int from team_usage')).toBe(0)
   expect((await start()).out).toContain('Add your team key')
   key = 'x'

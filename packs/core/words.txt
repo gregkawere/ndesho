@@ -1,0 +1,1177 @@
+# people noun
+person|a human being
+man|an adult male human
+woman|an adult female human
+child|a young person
+baby|a very young child who cannot walk yet
+boy|a male child
+girl|a female child
+mother|a female parent
+father|a male parent
+parent|a mother or father
+son|a male child of someone
+daughter|a female child of someone
+brother|a boy or man with the same parents as you
+sister|a girl or woman with the same parents as you
+husband|the man someone is married to
+wife|the woman someone is married to
+grandmother|the mother of your mother or father
+grandfather|the father of your mother or father
+grandchild|the child of your son or daughter
+uncle (mother's side)|your mother's brother
+uncle (father's side)|your father's brother
+aunt (father's side)|your father's sister
+aunt (mother's side)|your mother's sister
+cousin|the child of your uncle or aunt
+nephew|the son of your brother or sister
+twin|one of two children born together
+orphan|a child whose parents have died
+widow|a woman whose husband has died
+family|people related to each other
+relative|someone in your family
+ancestor|a family member who lived long ago
+friend|someone you know well and like
+neighbour|someone who lives near you
+visitor|someone who comes to see you
+stranger|someone you do not know
+enemy|someone who wants to harm you
+elder|an older, respected person
+youth|young people as a group
+crowd|many people together in one place
+name|what a person or thing is called
+surname|a family name
+totem|an animal or thing that stands for a clan
+clan|a large group of related families
+marriage|the bond between husband and wife
+bride|a woman getting married
+bridegroom|a man getting married
+bride price|wealth given to the bride's family
+wedding|the celebration when people marry
+birth|when a baby is born
+death|the end of life
+funeral|a ceremony for someone who has died
+grave|the place where a dead person is buried
+# body noun
+body|the whole of a person or animal
+head|the top part of the body, above the neck
+hair|what grows on a person's head
+face|the front of the head
+forehead|the part of the face above the eyes
+eye|the part of the body you see with
+ear|the part of the body you hear with
+nose|the part of the face you smell with
+mouth|the opening you eat and speak with
+lip|one of the two soft edges of the mouth
+tooth|a hard white thing in the mouth for biting
+tongue|the soft part in the mouth used to taste
+cheek|the side of the face below the eye
+chin|the part of the face below the mouth
+beard|hair that grows on a man's chin
+neck|the part joining the head to the body
+throat|the inside of the neck, where food goes down
+shoulder|where the arm joins the body
+arm|the part of the body from shoulder to hand
+elbow|the joint in the middle of the arm
+hand|the end of the arm, with fingers
+finger|one of the long thin parts of the hand
+thumb|the short thick finger
+nail (finger)|the hard part at the end of a finger
+chest|the front of the body below the neck
+breast|the part of a woman's body that makes milk
+back|the rear of the body, from neck to waist
+stomach|the part of the body where food goes
+navel|the small mark in the middle of the belly
+waist|the narrow middle part of the body
+leg|the part of the body used for walking
+thigh|the part of the leg above the knee
+knee|the joint in the middle of the leg
+foot|the end of the leg, that you stand on
+toe|one of the five parts at the end of the foot
+heel|the back part of the foot
+skin|the outer covering of the body
+bone|one of the hard parts inside the body
+blood|the red liquid inside the body
+heart|the part of the body that pumps blood
+lung|one of the two parts of the body used to breathe
+liver|a large organ that cleans the blood
+kidney|an organ that makes urine
+brain|the part inside the head used to think
+rib|one of the curved bones around the chest
+muscle|the part of the body that makes it move
+vein|a thin tube that carries blood
+sweat|water that comes out of the skin when hot
+tear (crying)|a drop of water from the eye
+saliva|the liquid in the mouth
+breath|air that goes in and out of the body
+voice|the sound a person makes when speaking
+# health noun
+health|the state of the body being well or unwell
+illness|when the body is not well
+disease|a particular kind of illness
+fever|when the body is too hot from illness
+headache|a pain in the head
+cough|a sudden noisy push of air from the throat
+cold (illness)|a common illness with a runny nose
+flu|an illness with fever, cough and aches
+malaria|a fever spread by mosquitoes
+cholera|a serious illness spread by dirty water
+diarrhoea|when a person passes watery stools
+tuberculosis|a serious disease of the lungs
+diabetes|an illness with too much sugar in the blood
+pain|a feeling of hurt in the body
+wound|a cut or hole in the skin
+sore|a painful place on the skin
+swelling|a part of the body that has grown bigger from illness
+scar|a mark left after a wound heals
+medicine|something taken to cure illness
+pill|a small piece of medicine you swallow
+injection|medicine put in the body with a needle
+bandage|cloth tied around a wound
+hospital|a place where sick people are treated
+clinic|a small place for medical help
+doctor|a person trained to treat the sick
+nurse|a person who cares for the sick
+midwife|a person who helps at a birth
+traditional healer|a person who heals with traditional knowledge
+pregnancy|the time when a woman carries a baby
+vaccine|medicine that prevents a disease
+poison|something that can kill or harm if swallowed
+disability|a condition that limits what the body can do
+# food noun
+food|things people eat
+water|the clear liquid people drink
+milk|the white liquid from cows and mothers
+sour milk|thick milk that has been left to turn
+salt|white grains that give food flavour
+sugar|sweet grains put in tea
+bread|food baked from flour
+rice|small white grains cooked in water
+maize|a tall crop with yellow or white grains on a cob
+maize meal|flour made from maize
+stiff porridge|thick cooked maize meal, the main meal
+porridge|soft cooked maize meal, eaten in the morning
+relish|the vegetables or meat eaten with stiff porridge
+meat|the flesh of animals eaten as food
+dried meat|meat dried to keep it for a long time
+chicken (food)|the meat of a chicken
+fish|an animal that lives in water, eaten as food
+egg|a round thing laid by a hen
+vegetable|a plant grown to be eaten
+leafy greens|green leaves cooked as relish
+tomato|a soft red fruit used in cooking
+onion|a round vegetable with a strong smell
+potato|a round vegetable that grows underground
+sweet potato|a sweet root vegetable
+pumpkin|a large round orange vegetable
+pumpkin leaves|leaves of the pumpkin plant eaten as relish
+bean|a seed eaten as food, from a pod
+groundnut|a small nut that grows underground
+round nut|a round hard bean that grows underground
+sorghum|a grain crop that grows in dry places
+millet|a crop with very small grains
+finger millet|a small dark grain used for porridge and beer
+wheat|the grain used to make bread
+flour|powder made from grain
+fruit|the sweet part of a plant that can be eaten
+banana|a long yellow fruit
+orange (fruit)|a round fruit with thick skin and sweet juice
+mango|a sweet yellow fruit with a large stone
+lemon|a yellow sour fruit
+watermelon|a large green fruit, red and wet inside
+guava|a round fruit with many small seeds
+avocado|a green fruit with soft flesh and one large seed
+sugar cane|a tall plant with a sweet stem
+honey|sweet food made by bees
+oil|a liquid used for frying food
+butter|yellow fat made from milk
+soup|a liquid food made from meat or vegetables
+tea|a hot drink made from dried leaves
+coffee|a hot dark drink made from roasted beans
+beer|an alcoholic drink made from grain
+sweet drink|a cold sweet drink without alcohol
+breakfast|the first meal of the day
+lunch|the meal eaten in the middle of the day
+supper|the meal eaten in the evening
+hunger|the feeling of needing food
+thirst|the feeling of needing water
+feast|a large meal for many people
+seed|the part of a plant that grows into a new one
+# home noun
+home|the place where someone lives
+house|a building people live in
+hut|a small round house with a thatched roof
+kitchen|the room or hut where food is cooked
+bedroom|a room for sleeping
+room|one part of a house with its own walls
+toilet|a place to pass waste
+door|what you open to enter a room
+window|an opening in a wall with glass
+wall|the side of a building
+roof|the top covering of a building
+thatch|dry grass used to make a roof
+floor|the part of a room you walk on
+yard|the open ground around a house
+fence|a barrier around land
+gate|a door in a fence
+brick|a block of baked clay for building
+key|a small metal thing that opens a lock
+lock|a thing that keeps a door closed
+bed|a piece of furniture for sleeping on
+blanket|a thick warm cloth used on a bed
+pillow|a soft thing you rest your head on
+sleeping mat|a woven mat for sleeping or sitting on
+chair|a seat for one person
+stool|a small seat with no back
+table|a piece of furniture with a flat top
+cupboard|a piece of furniture for storing things
+lamp|a thing that gives light
+candle|a stick of wax that burns to give light
+fire|heat and flames from something burning
+firewood|wood used to make a fire
+hearth|the place in a hut where the fire is made
+smoke|the grey cloud that rises from a fire
+ash|the grey powder left after a fire
+charcoal|burnt black wood used as fuel
+matches|small sticks used to light a fire
+stove|a thing used for cooking food
+pot|a deep container for cooking
+clay pot|a pot made from baked clay
+pan|a flat container for frying
+plate|a flat dish for food
+bowl|a deep round dish
+cup|a small container for drinking
+spoon|a tool for eating soup or porridge
+cooking stick|a wooden stick for stirring porridge
+fork|a tool with points for eating
+knife|a tool with a sharp edge for cutting
+bottle|a container with a narrow neck for liquids
+bucket|a container with a handle for carrying water
+basket|a container woven from grass or cane
+gourd|a dried hollow fruit shell used as a container
+mortar|a deep wooden bowl for pounding grain
+pestle|a heavy stick for pounding grain
+grinding stone|a stone used to grind grain
+broom|a brush for sweeping the floor
+soap|what you wash with
+towel|a cloth for drying the body
+mirror|a glass in which you see yourself
+bag|a soft container for carrying things
+box|a container with straight sides
+rope|a thick strong string
+needle|a thin pointed tool for sewing
+thread|thin string for sewing
+rubbish|things that are thrown away
+# clothes noun
+clothes|things people wear
+shirt|clothing with sleeves for the upper body
+trousers|clothing covering each leg
+dress|clothing for women covering body and legs
+skirt|clothing that hangs from the waist
+hat|clothing worn on the head
+headscarf|a cloth tied around the head
+shoe|a covering for the foot
+sock|a soft covering worn inside a shoe
+jersey|a warm knitted top
+coat|a thick outer garment
+belt|a strip worn around the waist
+button|a small round thing that closes clothing
+pocket|a small bag sewn into clothing
+wrap cloth|a cloth women tie around the waist
+cloth|material used to make clothes
+cotton|a soft white plant fibre
+wool|soft hair from sheep
+leather|animal skin used to make things
+ring|a round band worn on a finger
+necklace|jewellery worn around the neck
+bead|a small ball with a hole, used in jewellery
+bracelet|jewellery worn around the wrist
+uniform|special clothes worn for school or work
+# animals noun
+animal|a living creature that is not a person or plant
+cow|a large female farm animal that gives milk
+bull|a male of the cattle family
+ox|a male of cattle used to pull things
+calf|a young cow or bull
+cattle|cows, bulls and oxen together
+goat|a farm animal with horns and a beard
+sheep|a farm animal with wool
+lamb|a young sheep
+pig|a fat farm animal with a flat nose
+donkey|an animal like a small horse with long ears
+horse|a large animal people ride
+dog|an animal kept to guard a home
+cat|a small animal that catches mice
+chicken|a farm bird kept for eggs and meat
+cock|a male chicken
+hen|a female chicken
+chick|a young chicken
+duck|a bird that swims
+guinea fowl|a grey spotted bird
+bird|an animal with feathers and wings
+dove|a grey bird with a soft call
+owl|a bird that hunts at night
+eagle|a large bird that hunts
+vulture|a large bird that eats dead animals
+crow|a large black bird
+ostrich|a very large bird that cannot fly
+lion|a large wild cat, king of the animals
+leopard|a wild cat with spots
+cheetah|a very fast spotted cat
+elephant|a very large animal with a trunk
+buffalo|a large wild animal with heavy horns
+rhinoceros|a large animal with a horn on its nose
+hippopotamus|a very large animal that lives in rivers
+giraffe|a tall animal with a very long neck
+zebra|an animal with black and white stripes
+kudu|a large antelope with twisted horns
+impala|a medium brown antelope that jumps
+sable antelope|a black antelope with curved horns
+duiker|a very small antelope
+eland|the largest antelope
+hyena|a wild animal that eats dead animals and laughs
+jackal|a wild animal like a small dog
+baboon|a large monkey with a long face
+monkey|a small animal with a long tail that climbs trees
+hare|a fast animal with long ears
+warthog|a wild pig with tusks
+porcupine|an animal covered in sharp quills
+pangolin|an animal covered in scales
+mouse|a very small animal with a long tail
+rat|an animal like a large mouse
+bat|a small flying animal active at night
+snake|a long animal with no legs
+python|a very large snake that squeezes
+crocodile|a large dangerous animal in rivers
+lizard|a small animal with four legs and a long tail
+chameleon|a slow lizard that changes colour
+tortoise|a slow animal with a hard shell
+frog|a small jumping animal that lives near water
+insect|a very small animal with six legs
+ant|a small insect that lives in large groups
+termite|an insect that eats wood
+flying ant|a winged termite that is eaten as food
+bee|an insect that makes honey
+mosquito|a small insect that bites and spreads malaria
+fly|a small insect that lands on food
+butterfly|an insect with large coloured wings
+locust|an insect that eats crops in large groups
+mopane worm|a caterpillar that is dried and eaten
+caterpillar|a young butterfly or moth, like a worm
+worm|a long soft animal in the soil
+spider|a small animal with eight legs
+scorpion|a small animal with a sting in its tail
+tick|a small animal that sucks blood from cattle
+louse|a tiny insect that lives in hair
+snail|a small slow animal with a shell
+horn|a hard point on an animal's head
+tail|the long part at the back of an animal
+wing|the part a bird uses to fly
+feather|one of the light things covering a bird
+hoof|the hard foot of a cow or horse
+nest|the home a bird builds
+# nature noun
+sun|the bright thing in the sky in the day
+moon|the bright thing in the sky at night
+star|a small point of light in the night sky
+sky|the space above the earth
+cloud|a white or grey mass in the sky
+rain|water that falls from the sky
+rainbow|coloured arch in the sky after rain
+thunder|the loud noise during a storm
+lightning|a flash of light during a storm
+wind|moving air
+storm|bad weather with wind and rain
+hail|balls of ice that fall from the sky
+frost|thin white ice on the ground in the morning
+mist|thin cloud near the ground
+dew|small drops of water on grass in the morning
+drought|a long time without rain
+flood|too much water covering the land
+heat|the state of being hot
+air|what we breathe
+earth|the world we live on
+soil|the ground that plants grow in
+land|the ground, or an area of it
+sand|very small grains of stone
+dust|dry fine soil in the air
+mud|wet soft soil
+stone|a small hard piece of rock
+rock|a very large stone
+mountain|very high land
+hill|high land smaller than a mountain
+valley|low land between hills
+cave|a large hole in a hill or rock
+river|a long line of flowing water
+stream|a small river
+lake|a large area of water with land around it
+sea|the very large area of salt water
+dam|a wall that holds back water, or its water
+waterfall|water that falls from a high place
+well|a deep hole for getting water
+borehole|a deep narrow hole with a pump for water
+spring (water)|a place where water comes out of the ground
+forest|a large area full of trees
+bush|wild land with trees and grass
+tree|a tall plant with a trunk
+baobab|a very thick tree with a wide trunk
+grass|thin green plants that cover the ground
+flower|the coloured part of a plant
+leaf|a flat green part of a plant
+root|the part of a plant under the ground
+branch|a part of a tree growing from the trunk
+bark|the outer covering of a tree
+thorn|a sharp point on a plant
+wood|the hard material from trees
+shade|a cool place out of the sun
+shadow|the dark shape made when light is blocked
+island|land with water all around it
+gold|a yellow precious metal
+iron|a strong grey metal
+diamond|a very hard precious stone
+light|what lets us see things
+darkness|when there is no light
+# time noun
+time|what a clock measures
+day|the time when it is light
+night|the time when it is dark
+morning|the early part of the day
+midday|the middle of the day
+afternoon|the time between midday and evening
+evening|the end of the day
+dawn|when the light first comes
+sunset|when the sun goes down
+today (day)|this present day
+week|seven days
+month|about thirty days
+year|twelve months
+hour|sixty minutes
+minute|sixty seconds
+Monday|the first working day of the week
+Tuesday|the day after Monday
+Wednesday|the day after Tuesday
+Thursday|the day after Wednesday
+Friday|the day after Thursday
+Saturday|the day after Friday
+Sunday|the day after Saturday
+rainy season|the months when rain falls
+winter|the cold season
+summer|the hot season
+harvest time|the season when crops are gathered
+holiday|a day without work or school
+birthday|the date someone was born
+age|how old someone is
+beginning|the first part of something
+end|the last part of something
+past|the time before now
+future|the time still to come
+# town noun
+village|a small group of homes in the country
+town|a place with many houses and shops
+city|a very large town
+country|a nation with its own government
+Zimbabwe|the country between the Zambezi and Limpopo rivers
+road|a wide way for vehicles
+path|a narrow way for walking
+bridge|something built to cross a river
+market|a place where people buy and sell
+shop|a building where things are sold
+church|a building where Christians pray
+school|a place where children learn
+office|a room where people do business work
+bank|a place that keeps money
+police station|the place where police work
+court|a place where cases are judged
+prison|a place where criminals are kept
+factory|a building where things are made
+mine|a deep hole where minerals are dug
+border|the line between two countries
+bus|a large vehicle that carries many people
+car|a small vehicle with four wheels
+lorry|a large vehicle for carrying goods
+minibus taxi|a small bus used for public transport
+bicycle|a vehicle with two wheels and pedals
+train|a vehicle that runs on rails
+aeroplane|a machine that flies
+boat|a vehicle that travels on water
+cart|a vehicle pulled by an animal
+wheel|a round thing that turns under a vehicle
+journey|when you travel from one place to another
+accident|something bad that happens by chance
+electricity|power used for lights and machines
+petrol|fuel for cars
+telephone|a thing used to talk to someone far away
+mobile phone|a phone you carry with you
+radio|a thing used to listen to broadcasts
+television|a thing used to watch programmes
+computer|a machine used to store and handle information
+internet|the network that joins computers
+machine|a thing with parts that does work
+newspaper|printed sheets with news
+# money noun
+money|what people use to pay for things
+price|how much something costs
+debt|money that someone owes
+loan|money given that must be paid back
+change (money)|money returned after paying too much
+salary|money paid for work each month
+tax|money paid to the government
+profit|money gained in business
+loss|money or things no longer had
+business|the work of buying and selling
+customer|a person who buys something
+seller|a person who sells something
+goods|things that are for sale
+receipt|a paper showing you have paid
+wealth|a large amount of money or property
+poverty|the state of being poor
+gift|something given to someone for free
+savings|money kept for later
+# work noun
+work|what someone does to earn a living
+worker|a person who works
+job|a paid position
+employer|a person who pays others to work
+farmer|a person who grows crops or keeps animals
+herder|a person who looks after cattle
+hunter|a person who hunts animals
+fisherman|a person who catches fish
+builder|a person who builds houses
+carpenter|a person who makes things from wood
+blacksmith|a person who makes things from iron
+potter|a person who makes clay pots
+tailor|a person who sews clothes
+cook|a person who prepares food
+driver|a person who drives a vehicle
+teacher|a person who teaches
+soldier|a person in an army
+police officer|a person who makes others obey the law
+thief|a person who steals
+lawyer|a person trained in the law
+judge|a person who decides cases in court
+engineer|a person who designs machines or roads
+translator|a person who changes words into another language
+field|land where crops are grown
+garden|a small area for growing vegetables
+farm|land and buildings for growing food
+crop|plants grown for food
+harvest|the crops that are gathered
+granary|a building where grain is stored
+cattle pen|an enclosure where cattle sleep
+hoe|a tool for digging soil
+plough|a tool pulled by oxen to turn soil
+axe|a tool for cutting wood
+spade|a tool for digging and lifting soil
+hammer|a tool for hitting nails
+nail (metal)|a thin metal spike for joining wood
+saw|a tool with teeth for cutting wood
+spear|a long weapon with a sharp point
+bow|a curved weapon that shoots arrows
+arrow|a thin pointed stick shot from a bow
+gun|a weapon that fires bullets
+trap|a thing used to catch animals
+net|material with holes, used for catching fish
+tool|a thing used to do a job
+manure|animal waste used to feed soil
+fertiliser|something added to soil to help crops grow
+weed|a wild plant growing where it is not wanted
+irrigation|bringing water to crops
+meeting|when people come together to talk
+# learning noun
+language|the words used by a group of people
+word|a single unit of language
+sentence|a group of words with a full meaning
+letter (alphabet)|a sign used in writing words
+letter (post)|a written message sent to someone
+book|pages joined together for reading
+page|one side of a sheet in a book
+paper|thin material for writing on
+pen|a tool for writing with ink
+pencil|a tool for writing that can be rubbed out
+pupil|a child who learns at school
+student|a person who studies
+lesson|a time of teaching
+examination|a test of what someone knows
+question|words that ask for an answer
+answer|words given in reply to a question
+story|a telling of events, real or not
+folktale|a traditional story passed down
+proverb|a short traditional saying with wisdom
+riddle|a puzzling question asked for fun
+song|words sung with music
+music|pleasant sounds arranged together
+dance|moving the body to music
+drum|an instrument you beat
+thumb piano|an instrument with metal keys played with the thumbs
+rattle|an instrument that is shaken
+game|something played for fun
+ball|a round thing used in games
+football|a game where a ball is kicked into a goal
+number|a word or sign used in counting
+picture|a drawing, painting or photo
+colour|what red, blue and green are
+knowledge|what someone knows
+wisdom|good judgement from experience
+mistake|something done wrong
+meaning|what a word or sign says
+translation|the same meaning in another language
+dictionary|a book that explains words
+history|what happened in the past
+news|information about recent events
+message|information sent to someone
+example|something that shows what is meant
+# society noun
+chief|the traditional leader of an area
+village head|the leader of a village
+king|a male ruler of a country
+queen|a female ruler, or a king's wife
+president|the leader of a country
+government|the group that rules a country
+parliament|the group that makes a country's laws
+minister|a person who leads a government department
+law|a rule made by a country
+rule|what you must or must not do
+right|something a person is allowed by law
+freedom|being able to act as you choose
+independence|when a country rules itself
+election|when people vote for leaders
+vote|a choice made in an election
+citizen|a person who belongs to a country
+flag|cloth that stands for a country
+war|fighting between countries or groups
+peace|when there is no fighting
+army|a large group of soldiers
+crime|something done against the law
+punishment|what is done to someone who did wrong
+culture|the way of life of a people
+custom|something people have long done
+respect|treating someone as important
+taboo|something custom forbids
+God|the creator of the world
+spirit|a being that cannot be seen
+prayer|words spoken to God
+Bible|the holy book of Christians
+sin|something that is wrong before God
+heaven|the place where God lives
+pastor|a leader of a church
+witch|a person believed to harm others by magic
+blessing|good given by God or elders
+luck|good or bad things that come by chance
+help|something done to make things easier for someone
+problem|something that is difficult to deal with
+reason|why something happens
+truth|what is true
+lie|something said that is not true
+secret|something others are not told
+promise|saying you will surely do something
+thing|an object, not a person
+place|a particular area or spot
+way (method)|how something is done
+group|several people or things together
+half|one of two equal parts
+part|a piece of something larger
+# feelings noun
+love|a strong feeling of caring
+joy|a feeling of great happiness
+sadness|the feeling of being unhappy
+anger|a strong feeling when wronged
+fear|the feeling of being afraid
+hope|the feeling that good will come
+shame|a bad feeling from doing wrong
+pride|being pleased with what you have done
+jealousy|wanting what another person has
+hatred|a very strong dislike
+worry|thinking about problems that may come
+surprise|a feeling when something is not expected
+courage|being brave
+patience|being able to wait calmly
+kindness|being good to others
+trust|believing someone is honest
+dream|pictures in the mind while sleeping
+thought|an idea in the mind
+memory|something remembered
+sleep|the state of resting with eyes closed
+# actions verb
+be born|to come into the world
+live|to be alive
+die|to stop living
+eat|to put food in the mouth and swallow
+drink|to swallow a liquid
+cook|to prepare food with heat
+boil|to heat water until it bubbles
+fry|to cook in hot oil
+roast|to cook over a fire
+bake|to cook bread in an oven
+chew|to crush food with the teeth
+swallow|to make food go down the throat
+taste|to try food with the tongue
+sleep|to rest with eyes closed
+wake up|to stop sleeping
+get up|to rise from bed
+sit|to rest on a seat or the ground
+stand|to be upright on the feet
+walk|to move on foot
+run|to move fast on foot
+jump|to push off the ground into the air
+climb|to go up something
+fall|to go down suddenly by accident
+swim|to move through water
+fly|to move through the air
+crawl|to move on hands and knees
+dance|to move to music
+sing|to make music with the voice
+play|to do something for fun
+laugh|to make a sound when something is funny
+smile|to show happiness with the mouth
+cry|to have tears from sadness
+shout|to speak very loudly
+speak|to say words
+say|to tell in words
+tell|to give information to someone
+ask (question)|to put a question to someone
+ask for|to request something
+answer|to reply to a question
+call|to shout for someone to come
+greet|to say hello to someone
+thank|to tell someone you are grateful
+listen|to pay attention to sounds
+hear|to notice sound with the ears
+see|to notice with the eyes
+look|to turn the eyes to something
+smell|to notice with the nose
+touch|to put a hand on something
+feel|to notice in the body or heart
+think|to use the mind
+know|to have information in the mind
+understand|to know the meaning of something
+remember|to keep in the mind
+forget|to fail to remember
+learn|to gain knowledge
+teach|to help someone learn
+read|to understand written words
+write|to put words on paper
+count|to say numbers in order
+draw|to make a picture
+translate|to change words into another language
+work|to do a job
+rest|to stop working to get strength back
+start|to begin something
+finish|to come to the end of doing something
+stop|to no longer do something
+wait|to stay until something happens
+go|to move away to another place
+come|to move towards the speaker
+return|to go or come back
+arrive|to reach a place
+leave|to go away from a place
+enter|to go into a place
+go out|to leave the inside of a place
+pass|to go by something
+follow|to go behind someone
+lead|to go in front to show the way
+bring|to come with something
+take|to get hold of and carry away
+carry|to hold and move something
+carry on the back|to carry a baby tied to the back
+carry on the head|to carry a load on the head
+give|to let someone have something
+receive|to get something given
+send|to make something go to another place
+put|to place something somewhere
+pick up|to lift from the ground
+throw|to make something fly from the hand
+catch|to stop something moving with the hands
+hold|to keep in the hands
+drop|to let something fall
+pull|to move something towards you
+push|to move something away from you
+open|to make something not closed
+close|to shut something
+tie|to fasten with rope or string
+untie|to loosen a knot
+cut|to divide with something sharp
+break|to make something come apart
+tear (rip)|to pull paper or cloth apart
+fold|to bend one part over another
+repair|to make a broken thing work again
+build|to make a house or structure
+make|to create something
+do|to carry out an action
+use|to do something with a tool or thing
+wash (things)|to clean something with water
+bathe|to wash your body
+sweep|to clean a floor with a broom
+sew|to join cloth with needle and thread
+wear|to have clothes on the body
+undress|to take clothes off
+dig|to make a hole in the ground
+plant|to put seeds in the ground
+plough|to turn soil before planting
+weed|to remove unwanted plants
+water|to give water to plants
+harvest|to gather crops
+grind|to crush grain into flour
+pound|to hit grain many times in a mortar
+stir|to move a spoon around in food
+pour|to make a liquid flow out
+fill|to make something full
+fetch water|to go and bring water
+herd|to look after grazing animals
+milk|to get milk from a cow
+hunt|to chase and kill wild animals
+kill|to cause to die
+slaughter|to kill an animal for food
+bury|to put a dead body in the ground
+burn|to be on fire or set on fire
+light (fire)|to make a fire start
+put out|to stop a fire
+buy|to get something by paying
+sell|to give something for money
+pay|to give money for something
+borrow|to take something to return later
+lend|to give something to be returned later
+owe|to have to pay someone
+steal|to take what is not yours
+share|to divide something between people
+save|to keep money for later
+earn|to get money for work
+lose|to no longer have something
+find|to discover something
+look for|to try to find something
+hide|to put where no one can see
+show|to let someone see something
+choose|to pick one from several
+want|to wish to have
+need|to have to have something
+love|to care for someone deeply
+like|to enjoy something
+hate|to dislike very strongly
+fear|to be afraid of
+hope|to want good to happen
+believe|to think something is true
+trust|to believe someone is honest
+agree|to have the same opinion
+refuse|to say no
+help|to make something easier for someone
+allow|to let someone do something
+forbid|to say something must not be done
+promise|to say you will surely do something
+try|to make an effort to do something
+win|to be first or best in a contest
+fight|to use force against someone
+hit|to strike with the hand or a thing
+kick|to strike with the foot
+bite|to cut with the teeth
+scratch|to rub skin with the nails
+insult|to say rude words to someone
+lie|to say what is not true
+quarrel|to argue angrily
+forgive|to stop being angry with someone
+apologise|to say you are sorry
+marry (man)|when a man takes a wife
+marry (woman)|when a woman takes a husband
+give birth|to bring a baby into the world
+breastfeed|to give a baby milk from the breast
+grow|to become bigger
+raise (child)|to bring up a child
+be sick|to not be well
+cough|to push air noisily from the throat
+sneeze|to push air suddenly from the nose
+vomit|to bring food up from the stomach
+heal|to become or make well again
+treat|to give medical care
+breathe|to take air in and out
+rain|when water falls from the sky
+shine|to give out light
+flow|to move like water
+dry|to become or make not wet
+melt|to become liquid from heat
+rot|to go bad with age
+change|to become or make different
+increase|to become or make more
+decrease|to become or make less
+join|to put two things together
+separate|to move things apart
+measure|to find the size of something
+weigh|to find how heavy something is
+travel|to go on a journey
+drive|to control a car
+ride|to sit on an animal or bicycle and move
+cross|to go to the other side
+visit|to go to see someone
+welcome|to receive someone gladly
+meet|to come together with someone
+accompany|to go with someone part of the way
+live (reside)|to have a home somewhere
+stay|to remain in a place
+rule|to govern people
+judge|to decide who is right
+vote|to choose in an election
+obey|to do what you are told
+respect|to treat as important
+praise|to say someone is good
+pray|to speak to God
+bless|to ask for good for someone
+advise|to tell someone what is best to do
+warn|to tell someone of danger
+protect|to keep someone safe
+guard|to watch over something
+save (rescue)|to get someone out of danger
+plan|to decide what to do later
+prepare|to get something ready
+be able|can do something
+be tired|to need rest
+be hungry|to need food
+be thirsty|to need water
+be angry|to feel anger
+be late|to come after the right time
+hurry|to move or act quickly
+# describing adjective
+big|large in size
+small|little in size
+long|far from one end to the other
+short (length)|not long
+tall|high, of a person
+short (height)|not tall, of a person
+wide|large from side to side
+narrow|small from side to side
+thick|large between its two sides
+thin (thing)|small between its two sides
+thin (person)|with little fat on the body
+fat|with a lot of fat on the body
+heavy|hard to lift
+light (weight)|easy to lift
+deep|going far down
+shallow|not deep
+high|far above the ground
+low|near the ground
+full|with no space left inside
+empty|with nothing inside
+new|made or bought recently
+old (thing)|made long ago
+old (person)|having lived many years
+young|having lived few years
+good|of a kind that is right or pleasing
+bad|not good
+beautiful|very pleasing to look at
+ugly|not pleasing to look at
+clean|with no dirt
+dirty|not clean
+hot|having a high temperature
+cold|having a low temperature
+warm|a little hot
+wet|covered with water
+dry|with no water
+hard|not soft to touch
+soft|not hard to touch
+sharp|able to cut
+blunt|not able to cut well
+smooth|with no rough parts
+rough|not smooth
+straight|with no bend
+crooked|not straight
+round|shaped like a ball or circle
+flat|level with no high parts
+strong|having great power
+weak|not strong
+fast|moving with speed
+slow|not fast
+easy|not hard to do
+difficult|not easy to do
+rich|having much money
+poor|having little money
+cheap|low in price
+expensive|high in price
+happy|feeling joy
+sad|feeling unhappy
+clever|quick to understand
+foolish|not wise
+lazy|not wanting to work
+hardworking|working with effort
+kind|good to other people
+cruel|causing pain on purpose
+honest|telling the truth
+brave|not afraid of danger
+shy|nervous with other people
+quiet|making little noise
+noisy|making much noise
+polite|showing good manners
+rude|showing bad manners
+important|mattering a lot
+true|agreeing with the facts
+false|not true
+right (correct)|without mistakes
+wrong|not correct
+same|not different
+different|not the same
+alone|without other people
+ready|prepared to do something
+sweet|tasting like sugar
+sour|tasting like lemon
+bitter|with a sharp bad taste
+salty|tasting of salt
+ripe|ready to be eaten, of fruit
+unripe|not ready to be eaten, of fruit
+raw|not cooked
+rotten|gone bad
+sick|not well
+healthy|well in body
+blind|not able to see
+deaf|not able to hear
+lame|not able to walk well
+drunk|affected by too much alcohol
+pregnant|carrying a baby in the body
+dead|no longer alive
+alive|living
+dangerous|able to cause harm
+safe|away from danger
+black|the colour of coal
+white|the colour of milk
+red|the colour of blood
+green|the colour of fresh grass
+blue|the colour of a clear sky
+yellow|the colour of a ripe banana
+brown|the colour of soil
+grey|the colour of ash
+# numbers number
+one|the number 1
+two|the number 2
+three|the number 3
+four|the number 4
+five|the number 5
+six|the number 6
+seven|the number 7
+eight|the number 8
+nine|the number 9
+ten|the number 10
+eleven|the number 11
+twelve|the number 12
+twenty|the number 20
+thirty|the number 30
+fifty|the number 50
+hundred|the number 100
+thousand|the number 1,000
+million|the number 1,000,000
+first|coming before all others
+second|coming after the first
+third|coming after the second
+last|coming after all others
+# where-and-when adverb
+here|in this place
+there|in that place
+far|a long way away
+near|a short way away
+up|towards a higher place
+down|towards a lower place
+inside|in the inner part
+outside|not inside
+in front|before something in position
+behind|at the back of something
+left|the side of the heart
+right|the side opposite the left
+in the middle|between the two ends
+beside|at the side of something
+under|below something
+on top|resting on the upper part
+everywhere|in all places
+now|at this time
+today|on this day
+yesterday|on the day before today
+tomorrow|on the day after today
+day before yesterday|two days ago
+day after tomorrow|two days from now
+always|at all times
+never|not at any time
+often|many times
+sometimes|at some times but not always
+again|one more time
+soon|in a short time
+later|after some time
+early|before the usual time
+already|before now
+long ago|far in the past
+quickly|with speed
+slowly|without speed
+well|in a good way
+together|with each other
+very|to a great degree
+only|and nothing else
+perhaps|it may be so
+north|the direction on your left when facing sunrise
+south|the direction on your right when facing sunrise
+east|the direction where the sun rises
+west|the direction where the sun sets
+# small-words function word
+I|the person speaking
+you (one person)|the person spoken to
+you (many or respectful)|the people spoken to, or one respected person
+he or she|a person spoken about
+we|the speaker and others
+they|the people spoken about
+this|the one near the speaker
+that|the one far from the speaker
+who|which person
+what|which thing
+where|in which place
+when|at which time
+why|for what reason
+how|in what way
+how many|what number of
+which|what one of several
+and|also, joining two things
+or|showing a choice
+but|showing a difference
+because|for the reason that
+if|on condition that
+with|in the company of
+without|not having
+all|the whole number or amount
+many|a large number of
+few|a small number of
+some|a number that is not exact
+other|not this one
+each|every one separately
+nothing|not anything
+someone|a person not named
+yes|used to agree
+no|used to refuse or disagree
+# phrases phrase
+Good morning|a greeting used early in the day
+Good afternoon|a greeting used after midday
+Good evening|a greeting used at the end of the day
+Good night|said when going to sleep
+Hello (one person)|a greeting to one person
+Hello (many or respectful)|a greeting to several people, or an elder
+How are you?|asking after someone's health
+I am well|a reply to "How are you?"
+Welcome|said to someone arriving
+Goodbye (to one leaving)|said by the person staying
+Goodbye (to one staying)|said by the person leaving
+Thank you|said to show you are grateful
+Thank you very much|said to show you are very grateful
+Please|said to make a request polite
+Excuse me|said to get attention politely
+I am sorry|said after doing something wrong
+What is your name?|asking a person's name
+My name is ...|telling someone your name
+Where do you come from?|asking about someone's home
+How old are you?|asking a person's age
+I do not know|said when you have no answer
+I do not understand|said when the meaning is not clear
+Please say it again|asking someone to repeat
+Please speak slowly|asking someone to talk with less speed
+How much is it?|asking the price
+Where is the hospital?|asking the way to a hospital
+Help me|asking for help
+Call a doctor|asking someone to get a doctor
+I am ill|saying you are not well
+It hurts here|showing where there is pain
+I am hungry|saying you need food
+I want water|asking for water
+Come here|telling someone to come
+Let us go|suggesting that we leave
+Wait for me|asking someone not to go yet
+Sit down|inviting someone to sit
+Travel well|a wish for someone going on a journey
+Congratulations|said when something good happens to someone
+Happy birthday|a wish on the day someone was born
+I love you|telling someone of your love

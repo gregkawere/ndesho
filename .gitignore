@@ -1,0 +1,8 @@
+node_modules
+dist
+dist-live
+_site
+.env
+.env.local
+test-results
+playwright-report

@@ -3,6 +3,8 @@
   "private": true,
   "type": "module",
   "license": "MIT",
+  "homepage": "https://gregkawere.github.io/ndesho/",
+  "repository": "github:gregkawere/ndesho",
   "scripts": {
     "dev": "vite web",
     "build": "tsc -p web && vite build web",

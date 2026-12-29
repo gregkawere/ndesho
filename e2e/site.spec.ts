@@ -33,7 +33,7 @@ test('search finds words and treats data as text', async ({ page }) => {
   await page.goto(`${SITE}/`)
   await page.getByLabel(/Search in any/).fill('mvu')
   const first = page.locator('#results li').first()
-  await expect(first).toContainText('rain')
+  await expect(first).toContainText('rain noun')
   await expect(first.locator('strong').first()).toHaveText('mvura')
   await expect(first).toContainText('waiting for translators')
   await expect(page.locator('#results img')).toHaveCount(0)

@@ -25,11 +25,11 @@ try {
       : hits.length ? `${hits.length} ${hits.length === 1 ? 'match' : 'matches'}` : 'No match. Try a simpler or related word.'
     list.replaceChildren(...shown.map((w) => {
       const li = el('li'), head = el('div', '', { className: 'en' })
-      head.append(el('b', w.en), el('span', `${w.pos}, ${w.meaning}`))
+      head.append(el('b', w.en), ' ', el('span', `${w.pos}, ${w.meaning}`))
       li.append(head)
       for (const lang of Object.keys(LANGS)) {
         const row = el('p')
-        row.append(el('span', LANGS[lang], { className: 'tag' }))
+        row.append(el('span', LANGS[lang], { className: 'tag' }), ' ')
         if (w[lang].length) w[lang].forEach((e, i) => row.append(i ? ', ' : '', el('strong', e.text, { lang }), e.dialect ? ` (${e.dialect})` : ''))
         else row.append(el('span', 'waiting for translators', { className: 'quiet' }))
         li.append(row)

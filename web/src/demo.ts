@@ -4,22 +4,24 @@ import { PGlite } from '@electric-sql/pglite'
 import shim from '../../server/shim/supabase.sql?raw'
 import core from '../../server/migrations/001_core.sql?raw'
 import trust from '../../server/migrations/004_trust.sql?raw'
+import agents from '../../server/migrations/005_agents.sql?raw'
 import words from '../../packs/core/words.txt?raw'
 import { parseWords, seedSql } from '../../server/words.mjs'
-import type { Backend } from './api'
+import type { Backend, Lang } from './api'
 import { store } from './store'
 
 const PEOPLE = ['Tariro', 'Themba', 'Rudo', 'Sipho', 'Chipo'].map((name, i) => ({ name, id: `00000000-0000-4000-8000-00000000000${i + 1}` }))
 
 export async function demo(): Promise<Backend> {
   // Progress stays on this device. Where storage is blocked it lasts until the page closes.
-  const db = await PGlite.create('idb://ndesho-demo-2').catch(() => PGlite.create())
+  const db = await PGlite.create('idb://ndesho-demo-3').catch(() => PGlite.create())
   const ready = await db.query<{ t: string | null }>(`select to_regclass('public.demo_clips')::text as t`)
   if (!ready.rows[0].t) {
     await db.transaction(async (tx) => {
       await tx.exec(shim)
       await tx.exec(core)
       await tx.exec(trust)
+      await tx.exec(agents)
       await tx.exec(seedSql(parseWords(words)))
       for (const p of PEOPLE) {
         await tx.query('insert into auth.users (id) values ($1)', [p.id])
@@ -32,7 +34,7 @@ export async function demo(): Promise<Backend> {
   }
   let user = store.get('demo-person') ?? PEOPLE[0].id
   let changed = () => {}
-  return {
+  const backend: Backend = {
     demo: true,
     async rpc<T>(fn: string, args: Record<string, unknown> = {}) {
       const names = Object.keys(args)
@@ -62,5 +64,16 @@ export async function demo(): Promise<Backend> {
     async signOut() {},
     demoPeople: PEOPLE,
     async switchTo(id) { user = id; store.set('demo-person', id); changed() },
+    async demoAgents(key) {
+      const send = (p_role: string, items: object[]) =>
+        backend.rpc<{ sent: number }>('agent_send', { p_key: key, p_role, p_model: 'pretend', p_items: JSON.stringify(items) }).then((r) => r.sent)
+      let sent = 0
+      for (const lang of (await backend.rpc<{ langs: Lang[] }>('agent_hello', { p_key: key })).langs) {
+        const { items } = await backend.rpc<{ items: { id: number; en: string }[] }>('agent_work', { p_key: key, p_role: 'propose', p_lang: lang, p_count: 20 })
+        sent += await send('propose', items.map((i) => ({ id: i.id, text: `pretend word for ${i.en}`, note: 'Made up for this demo' })))
+      }
+      return sent + await send('words', [{ en: 'solar panel', meaning: 'a flat board that makes electricity from sunlight', pos: 'noun', topic: 'home' }])
+    },
   }
+  return backend
 }

@@ -116,6 +116,23 @@ const Talk = ({ t }: { t: Task }) => t.comments.length ? (
   </section>
 ) : null
 
+/** Agents' ideas, kept apart from people's answers and never counted with them. */
+function Suggestions({ t, onUse }: { t: Task; onUse?: (text: string) => void }) {
+  if (!t.suggestions.length) return null
+  return (
+    <section className="ai">
+      <h2>{onUse ? 'AI suggestions' : 'AI agents suggested something different'}</h2>
+      <p className="hint">Written by a machine and often wrong. They don't count as an answer.</p>
+      <ul className="rows">
+        {t.suggestions.map((s) => (
+          <li key={s.text}><p><b lang={t.lang}>{s.text}</b>{s.note && <> <small>{s.note}</small></>}</p>
+            {onUse && <button type="button" onClick={() => onUse(s.text)} aria-label={`Use ${s.text}`}>Use this</button>}</li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
 function Compare({ t, update, reload }: Step) {
   const { api } = useApp()
   const { busy, error, run } = useAction()
@@ -165,6 +182,7 @@ function Compare({ t, update, reload }: Step) {
           {main === '' && <input aria-label="Your new answer" lang={t.lang} value={other} onChange={(e) => setOther(e.target.value)} maxLength={200} required />}
         </div>
       </fieldset>
+      <Suggestions t={t} onUse={(text) => { setMain(''); setOther(text) }} />
       <Talk t={t} />
       <label className="field">
         <span>{alone ? 'Why is this right?' : 'Add an explanation (optional)'}</span>
@@ -256,6 +274,7 @@ function CheckOne({ t, c, update, reload }: Step & { c: Candidate }) {
       {t.answers.filter((a) => a.norm === c.norm).map((a) => <Details key={a.who} a={a} />)}
       {clips.map((r, i) => <Listen key={r.id} clip={r} n={i + 1} verdict={voice[r.id] ?? null} onVerdict={(v) => setVoice({ ...voice, [r.id]: v })} />)}
       {!clips.length && <p className="hint">Nobody else has recorded this yet. You can approve the text now.</p>}
+      <Suggestions t={t} />
       <Talk t={t} />
       {wrong ? (
         <form onSubmit={(e) => { e.preventDefault(); void send(false) }}>

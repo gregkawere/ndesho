@@ -103,3 +103,6 @@ tr.me { background: var(--jacaranda-tint); font-weight: 700; }
 .rank { display: inline-block; min-width: 2rem; color: var(--soft); }
 .points b { font: 700 2.4rem/1 var(--display); color: var(--jacaranda); }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.ai { border-left: 4px solid var(--line); padding-left: 1rem; margin: 1.25rem 0; }
+.key { background: var(--jacaranda-tint); border-radius: .5rem; padding: 1rem; margin: 1rem 0; }
+.key h3 { margin: 0; font-size: 1.0625rem; }

@@ -6,3 +6,5 @@ _site
 .env.local
 test-results
 playwright-report
+agents/team.json
+agents/practice.json

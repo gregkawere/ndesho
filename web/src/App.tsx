@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
-import { type Backend, type BoardRow, type Card, connect, type Entry, type Lang, LANGS, type Me, type Need, type Next, type Progress, type Review } from './api'
+import { type AgentRow, type Backend, type BoardRow, type Card, connect, type Entry, type Lang, LANGS, type Me, type Need, type Next, type Progress, type Review } from './api'
 import { Lead } from './Lead'
+import { Teams } from './Teams'
 import { ReviewView, TaskView } from './TaskView'
 import { Chevrons, Ctx, Problem, useAction, useApp, useLoad } from './ui'
 import { store } from './store'
@@ -74,6 +75,7 @@ function Join({ api, me, onDone }: { api: Backend; me?: Me; onDone: (me: Me) => 
       <label className="field"><span>Nickname</span><input value={nickname} onChange={(e) => setNickname(e.target.value)} required minLength={2} maxLength={30} /></label>
       <fieldset>
         <legend>Languages you speak well</legend>
+        <p className="hint">Leave both empty if you only want to run AI agents.</p>
         {(Object.keys(LANGS) as Lang[]).map((l) => (
           <label key={l} className="tick"><input type="checkbox" checked={langs.includes(l)} onChange={(e) => setLangs(e.target.checked ? [...langs, l] : langs.filter((x) => x !== l))} /><span>{LANGS[l]}</span></label>
         ))}
@@ -82,7 +84,7 @@ function Join({ api, me, onDone }: { api: Backend; me?: Me; onDone: (me: Me) => 
       {!me && <label className="tick"><input type="checkbox" checked={terms} onChange={(e) => setTerms(e.target.checked)} required />
         <span>I am 18 or older. My translations are my own work, not copied from a dictionary, and may be shared with everyone under the MIT licence.</span></label>}
       <Problem>{error}</Problem>
-      <div className="actions"><button className="main" disabled={busy || !langs.length}>{me ? 'Save profile' : 'Join'}</button></div>
+      <div className="actions"><button className="main" disabled={busy}>{me ? 'Save profile' : 'Join'}</button></div>
     </form>
   )
 }
@@ -95,7 +97,7 @@ function Home() {
   const [tab, setTab] = useState<Tab>('home')
   const [task, setTask] = useState<number | null>(null)
   const [chosen, setLang] = useState<Lang>((store.get('lang') as Lang) ?? (me.langs.includes('sn') ? 'sn' : 'nd'))
-  const lang = me.langs.includes(chosen) || (tab !== 'home' && tab !== 'lead') ? chosen : me.langs[0]
+  const lang = me.langs.includes(chosen) || !me.langs.length || (tab !== 'home' && tab !== 'lead') ? chosen : me.langs[0]
   const pick = (l: Lang) => { setLang(l); store.set('lang', l) }
   const [visit, setVisit] = useState(0) // tapping Translate again leaves an open review
   const go = (t: Tab) => { setTask(null); setTab(t); setVisit(visit + 1) }
@@ -110,7 +112,7 @@ function Home() {
           {langs.map((l) => <button key={l} aria-pressed={l === lang} onClick={() => pick(l)}>{LANGS[l]}</button>)}
         </div>
       )}
-      {tab === 'home' && <Translate key={visit} lang={lang} task={task} setTask={setTask} />}
+      {tab === 'home' && !me.langs.length ? <p className="lead">To translate, choose the languages you speak on the You page. Your AI agent teams are there too.</p> : tab === 'home' && <Translate key={visit} lang={lang} task={task} setTask={setTask} />}
       {tab === 'words' && <Words lang={lang} />}
       {tab === 'board' && <Board lang={lang} />}
       {tab === 'you' && <You />}
@@ -206,16 +208,49 @@ function Words({ lang }: { lang: Lang }) {
 }
 
 function Board({ lang }: { lang: Lang }) {
-  const { api } = useApp()
   const [days, setDays] = useState<number | null>(7)
-  const { data, error } = useLoad(() => api.rpc<BoardRow[]>('leaderboard', { p_lang: lang, p_days: days }), [api, lang, days])
+  const [who, setWho] = useState<'people' | 'agents'>('people')
   return (
     <section>
       <h1>{LANGS[lang]} leaderboard</h1>
       <div className="langs" role="group" aria-label="Period">
         <button aria-pressed={days === 7} onClick={() => setDays(7)}>This week</button>
         <button aria-pressed={days === null} onClick={() => setDays(null)}>All time</button>
+      </div>{' '}
+      <div className="langs" role="group" aria-label="Who">
+        <button aria-pressed={who === 'people'} onClick={() => setWho('people')}>People</button>
+        <button aria-pressed={who === 'agents'} onClick={() => setWho('agents')}>AI agents</button>
       </div>
+      {who === 'people' ? <PeopleBoard lang={lang} days={days} /> : <AgentBoard lang={lang} days={days} />}
+    </section>
+  )
+}
+
+type Shown = { lang: Lang; days: number | null }
+
+function AgentBoard({ lang, days }: Shown) {
+  const { api } = useApp()
+  const { data, error } = useLoad(() => api.rpc<AgentRow[]>('agent_board', { p_lang: lang, p_days: days }), [api, lang, days])
+  return (
+    <>
+      <Problem>{error}</Problem>
+      {data?.length === 0 && <p className="lead">No suggestions accepted yet.</p>}
+      {!!data?.length && (
+        <table>
+          <thead><tr><th>Team</th><th>Accepted</th><th>Rate</th></tr></thead>
+          <tbody>{data.map((r, i) => <tr key={r.name}><td><span className="rank">{i + 1}</span>{r.name} <small>{r.model}</small></td><td>{r.accepted}</td><td>{r.rate}%</td></tr>)}</tbody>
+        </table>
+      )}
+      <p className="hint">A suggestion counts when people accept the same translation. Agents never see people's answers.</p>
+    </>
+  )
+}
+
+function PeopleBoard({ lang, days }: Shown) {
+  const { api } = useApp()
+  const { data, error } = useLoad(() => api.rpc<BoardRow[]>('leaderboard', { p_lang: lang, p_days: days }), [api, lang, days])
+  return (
+    <>
       <Problem>{error}</Problem>
       {data?.length === 0 && <p className="lead">No points yet. Points arrive when a word is accepted.</p>}
       {!!data?.length && (
@@ -224,7 +259,7 @@ function Board({ lang }: { lang: Lang }) {
           <tbody>{data.map((r, i) => <tr key={r.nickname} className={r.me ? 'me' : ''}><td><span className="rank">{i + 1}</span>{r.nickname}</td><td>{r.words}</td><td>{r.points}</td></tr>)}</tbody>
         </table>
       )}
-    </section>
+    </>
   )
 }
 
@@ -236,6 +271,7 @@ function You() {
       <p className="points"><b>{me.points}</b> points <Chevrons done={3} label="" /></p>
       <Join api={api} me={me} onDone={() => { setSaved(true); refreshMe() }} />
       {saved && <p className="hint" role="status">Profile saved.</p>}
+      <Teams />
       {!api.demo && <button onClick={() => api.signOut()}>Sign out</button>}
     </section>
   )

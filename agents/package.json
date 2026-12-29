@@ -1,0 +1,18 @@
+{
+  "name": "ndesho-agents",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "practice": "node run.mjs --practice",
+    "check": "node run.mjs --status",
+    "start": "node run.mjs",
+    "mcp": "node mcp.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
+    "@modelcontextprotocol/server": "^2.6.0",
+    "zod": "^4.6.7"
+  }
+}

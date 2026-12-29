@@ -450,7 +450,6 @@ returns jsonb language plpgsql security definer set search_path = public, pg_tem
 begin
   if auth.uid() is null then raise exception 'Please sign in first.'; end if;
   if p_terms is not true then raise exception 'Please accept the contributor terms to join.'; end if;
-  if coalesce(array_length(p_langs, 1), 0) = 0 then raise exception 'Choose at least one language.'; end if;
   p_nickname := clean(p_nickname, 30);
   if p_nickname is null or char_length(p_nickname) < 2 then
     raise exception 'Choose a nickname of 2 to 30 characters.';
@@ -467,7 +466,7 @@ begin
     raise exception 'That nickname is taken. Try another.';
   end;
   delete from profile_languages where user_id = auth.uid();
-  insert into profile_languages select auth.uid(), l from unnest(p_langs) l group by l;
+  insert into profile_languages select auth.uid(), l from unnest(p_langs) l group by l; -- may be empty: some people only run agents
   return me();
 end $$;
 
@@ -671,6 +670,7 @@ begin
       from comments c left join (select author, row_number() over (order by id) as who from submissions
                             where task_id = p_task and active) w on w.author = c.author
       where c.task_id = p_task and open),
+    'suggestions', case when open then task_suggestions(p_task) else '[]' end,
     'awaitingTrusted', mine and exists (select 1 from final_queue f where f.task_id = p_task),
     'candidates', (select coalesce(jsonb_agg(jsonb_build_object(
         'norm', g.norm, 'people', g.people,
@@ -715,20 +715,25 @@ end $$;
 -- Two reports send an entry back to the start. Its old version stays on record.
 create function reopen_if_reported(p_entry bigint) returns void
 language plpgsql security definer set search_path = public, pg_temp as $$
+begin
+  if (select count(*) from reports where entry_id = p_entry) >= 2 then perform reopen_entry(p_entry); end if;
+end $$;
+
+create function reopen_entry(p_entry bigint) returns void
+language plpgsql security definer set search_path = public, pg_temp as $$
 declare e entries;
 begin
   select * into e from entries where id = p_entry and active;
-  if e.id is not null and (select count(*) from reports where entry_id = p_entry) >= 2 then
-    update entries set active = false where id = p_entry;
-    delete from supports where task_id = e.task_id;
-    delete from confirmations where task_id = e.task_id;
-    delete from final_queue where task_id = e.task_id;
-    delete from assignments where task_id = e.task_id;
-    delete from submissions where task_id = e.task_id;
-    update recordings set active = false where task_id = e.task_id;
-    update tasks set needed = 3, round = 0, rounds_used = 0 where id = e.task_id;
-    perform set_state(e.task_id, 'answering');
-  end if;
+  if e.id is null then return; end if;
+  update entries set active = false where id = p_entry;
+  delete from supports where task_id = e.task_id;
+  delete from confirmations where task_id = e.task_id;
+  delete from final_queue where task_id = e.task_id;
+  delete from assignments where task_id = e.task_id;
+  delete from submissions where task_id = e.task_id;
+  update recordings set active = false where task_id = e.task_id;
+  update tasks set needed = 3, round = 0, rounds_used = 0 where id = e.task_id;
+  perform set_state(e.task_id, 'answering');
 end $$;
 
 -- A language lead can give advice on a stuck word and invite two more people.

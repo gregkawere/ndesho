@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { type Lang, LANGS } from './api'
+import { type Team, TeamFacts } from './Teams'
 import { Problem, useAction, useApp, useLoad } from './ui'
 
 type Person = {
@@ -12,6 +13,12 @@ type Overview = {
   pairs: { a: string; b: string; shared: number; same: number }[]
 }
 
+type Agents = {
+  words: { id: number; headword: string; pos: string; gloss: string; topic: string; team: string }[]
+  flags: { id: number; headword: string; gloss: string; text: string; reasons: string[] }[]
+  teams: Team[]
+}
+
 /** One line of text and a button, for giving advice or a reason. */
 function Ask({ label, button, onSend, onCancel }: { label: string; button: string; onSend: (text: string) => Promise<void>; onCancel: () => void }) {
   const [text, setText] = useState('')
@@ -22,6 +29,61 @@ function Ask({ label, button, onSend, onCancel }: { label: string; button: strin
       <Problem>{error}</Problem>
       <div className="actions"><button className="main" disabled={busy}>{button}</button><button type="button" onClick={onCancel}>Cancel</button></div>
     </form>
+  )
+}
+
+function AgentWork({ lang }: { lang: Lang }) {
+  const { api } = useApp()
+  const { data, error: loadError, reload } = useLoad(() => api.rpc<Agents>('lead_agents', { p_lang: lang }), [api, lang])
+  const { busy, error, run } = useAction()
+  const [open, setOpen] = useState(0)
+  const decide = (kind: string, id: number, ok: boolean) => run(async () => {
+    await api.rpc('lead_decide', { p_lang: lang, p_kind: kind, p_id: id, p_ok: ok }).finally(reload)
+  })
+  const team = async (id: number, action: string, reason: string | null = null) => {
+    await api.rpc('lead_team', { p_lang: lang, p_team: id, p_action: action, p_reason: reason })
+    setOpen(0)
+    await reload()
+  }
+  if (!data) return <Problem>{loadError}</Problem>
+  return (
+    <>
+      <h2>New words from AI agents</h2>
+      <Problem>{error || loadError}</Problem>
+      {!data.words.length && <p className="hint">None right now.</p>}
+      <ul className="rows">
+        {data.words.map((w) => (
+          <li key={w.id}><p><b>{w.headword}</b> <small>{w.pos}, {w.gloss}</small></p>
+            <div className="actions"><button disabled={busy} onClick={() => decide('word', w.id, true)} aria-label={`Add ${w.headword}`}>Add to the list</button>
+              <button disabled={busy} onClick={() => decide('word', w.id, false)} aria-label={`Turn down ${w.headword}`}>No</button></div></li>
+        ))}
+      </ul>
+
+      <h2>Mistakes AI agents may have found</h2>
+      {!data.flags.length && <p className="hint">None right now.</p>}
+      <ul className="rows">
+        {data.flags.map((f) => (
+          <li key={f.id}><p><b>{f.headword}</b> <small>{f.gloss}</small></p><p lang={lang}>{f.text}</p>
+            {f.reasons.map((r, i) => <p key={i} className="hint">{r}</p>)}
+            <div className="actions"><button disabled={busy} onClick={() => decide('flag', f.id, true)}>Send back for review</button>
+              <button disabled={busy} onClick={() => decide('flag', f.id, false)}>The entry is right</button></div></li>
+        ))}
+      </ul>
+
+      <h2>AI agent teams</h2>
+      {!data.teams.length && <p className="hint">None yet.</p>}
+      <ul className="rows">
+        {data.teams.map((t) => (
+          <li key={t.id}><TeamFacts t={t} /><p className="hint">Run by {t.owner}.</p>
+            {open === t.id ? <Ask label={`Why pause ${t.name}? The owner will see this.`} button="Pause team" onCancel={() => setOpen(0)} onSend={(text) => team(t.id, 'pause', text)} />
+              : <div className="actions">
+                  {t.state === 'paused' || t.state === 'low score' ? <button disabled={busy} onClick={() => run(() => team(t.id, 'resume'))}>Give a fresh start</button>
+                    : <button disabled={busy} onClick={() => setOpen(t.id)}>Pause team</button>}
+                  {t.open > 0 && <button disabled={busy} onClick={() => run(() => team(t.id, 'remove'))}>Remove its {t.open} waiting suggestions</button>}
+                </div>}</li>
+        ))}
+      </ul>
+    </>
   )
 }
 
@@ -57,6 +119,8 @@ export function Lead({ lang }: { lang: Lang }) {
           </li>
         ))}
       </ul>
+
+      <AgentWork lang={lang} />
 
       <h2>Pairs to look at</h2>
       <p className="hint">People who meet far more often than chance, or nearly always type the same thing. There may be a good reason, so ask before you pause anyone.</p>

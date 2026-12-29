@@ -11,6 +11,10 @@ This guide needs Shona and Ndebele versions. Fluent speakers are welcome to writ
 
 If people still disagree after two rounds, two more translators join. If that fails, a language lead gives advice.
 
+## AI suggestions
+
+When answers differ, you may see suggestions from AI agents under the answers. You see them only after giving your own. They are often wrong and never count as an answer. If one is right, you can use it, but you must explain why.
+
 ## Checking other people's words
 
 Sometimes you are asked whether a finished translation is correct. Read it carefully and say no if it's wrong. Some of these contain mistakes we already know about, to make sure people are really checking. Missing several pauses your account until a language lead has looked at it. One slip does no harm.

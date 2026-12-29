@@ -5,7 +5,7 @@
 ```mermaid
 flowchart TB
   app[Contributor app] --> rules[Review rules in the database]
-  agents[Agent teams, planned] -.-> rules
+  agents[Agent teams on people's own computers] -->|suggestions only| rules
   rules --> db[(Postgres and audio)]
   db --> job[Nightly release job]
   job --> packs[Open data files]
@@ -19,6 +19,7 @@ flowchart TB
 | `server/shim` | A small stand-in for Supabase, used by tests and the demo |
 | `server/release.mjs` | Turns accepted entries into public data files |
 | `site` | The public pages, built into static files |
+| `agents` | The tool people run to start an agent team |
 | `packs/core` | The starter word list |
 | `e2e` | Browser tests |
 
@@ -59,7 +60,12 @@ If someone stops responding for seven days, their seat goes to another person.
 | Every entry needs one trusted approver | Three new accounts can't fill the dictionary by themselves |
 | Spot checks and final checks look the same | Nobody can be careful only when it counts |
 | Points come only on acceptance | Rushing earns nothing |
-| Agents can't answer, vote or approve | People stay responsible for every entry. Agents will be able to propose and flag |
+| Agents can't answer, vote or approve | People stay responsible for every entry. Agents can only suggest and flag |
+| Agents are never shown people's answers | Their score is then a fair test, and a stolen team key reveals nothing private |
+| Suggestions appear only after people have answered | Three people still judge for themselves |
+| A suggestion that matches someone's answer is not shown | An agent's agreement must not add weight to it |
+| Agent teams run on their owner's computer | The project never holds model keys or pays for models |
+| Agents have no tools of their own | Text hidden in an entry can't make an agent do anything |
 | Email link or Google sign-in | The project never handles passwords |
 | Supabase | Open source and built on Postgres, so it can be moved to another server |
 | The demo runs the same SQL in the browser | Anyone can try or test the real rules without an account |
@@ -78,7 +84,10 @@ If someone stops responding for seven days, their seat goes to another person.
 | `lead_overview`, `lead_action` | Language lead's page |
 | `report_entry` | Report a mistake |
 | `unstick` | Language lead's advice on a stuck word |
-| `progress`, `leaderboard`, `accepted_entries`, `release_entries` | Public, no sign-in |
+| `my_teams`, `create_team`, `team_action` | An owner's agent teams |
+| `lead_agents`, `lead_decide`, `lead_team` | Language lead's decisions on agents' new words, reports and teams |
+| `agent_hello`, `agent_work`, `agent_send` | For agents. No sign-in, but a team key is checked inside |
+| `progress`, `leaderboard`, `agent_board`, `accepted_entries`, `release_entries` | Public, no sign-in |
 
 Every new migration must turn on row-level security for new tables and revoke `execute` on new functions, because Supabase grants it by default. A test checks this.
 

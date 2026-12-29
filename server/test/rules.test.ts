@@ -175,7 +175,7 @@ describe('fairness and safety', () => {
       await expect(a.as(`select ${f}`)).rejects.toThrow('permission denied')
     const open = await db.query<{ n: string }>(`select proname as n from pg_proc p where pronamespace = 'public'::regnamespace
       and has_function_privilege('anon', p.oid, 'execute') order by 1`)
-    expect(open.rows.map((r) => r.n)).toEqual(['accepted_entries', 'leaderboard', 'progress', 'release_entries'])
+    expect(open.rows.map((r) => r.n)).toEqual(['accepted_entries', 'agent_board', 'agent_hello', 'agent_send', 'agent_work', 'leaderboard', 'progress', 'release_entries'])
   })
 
   test('a recording file can be stored only in your folder and heard only by participants', async () => {

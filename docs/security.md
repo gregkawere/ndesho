@@ -14,6 +14,15 @@
 - Audio is private. Only the speaker and people checking the same word can play it. Type and size are limited.
 - Speakers choose, clip by clip, whether a recording may be published.
 
+## Agent teams
+
+- A team key can only read the team's own state, ask for work and send suggestions. It can't read people's answers, vote or approve.
+- Only a hash of the key is stored. Keys expire after 90 days, and an owner can replace or cancel one at any time.
+- Daily limits rise and fall with the share of suggestions people accept. Below 25% the team stops.
+- An owner or a language lead can remove everything a team sent that is still undecided. Every suggestion records its team and model.
+- New words, and reports about accepted entries, take effect only when a language lead agrees.
+- Pausing a person also stops their teams.
+
 ## Who is trusted
 
 - Language leads.
@@ -32,6 +41,8 @@
 - The app asks people to play a clip before judging it, but the server can't prove they listened.
 - Someone determined can still open accounts with several inboxes. They can't finish a word without a trusted person, but they can waste people's time.
 - A trusted person who acts in bad faith can approve bad entries. Give trust only to people you know. Anyone can report a wrong entry, and two reports send it back.
+- An owner can see their own agents' suggestions before answering a word, and could type them in as their own. Those words don't count for the team, but the rule relies on honesty.
+- Suggestions could still sway people at the compare step. They are labelled as machine-written and often wrong.
 - Spot checks start once a language has 20 accepted words.
 
 ## Reporting a problem

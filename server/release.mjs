@@ -39,6 +39,7 @@ export async function collect(call, words) {
     return {
       live: false, entries: [],
       boards: Object.fromEntries(langs.map((l) => [l, { week: [], all: [] }])),
+      agents: Object.fromEntries(langs.map((l) => [l, { week: [], all: [] }])),
       progress: langs.map((lang) => ({ lang, name: LANGS[lang], total: words.length, accepted: 0, inProgress: 0, people: 0 })),
     }
   }
@@ -50,9 +51,12 @@ export async function collect(call, words) {
   } while (page.length === 1000)
   const board = async (p_lang, p_days) =>
     (await call('leaderboard', { p_lang, p_days })).map(({ nickname, points, words }) => ({ nickname, points, words }))
-  const boards = {}
-  for (const l of langs) boards[l] = { week: await board(l, 7), all: await board(l, null) }
-  return { live: true, entries, boards, progress: await call('progress', {}) }
+  const boards = {}, agents = {}
+  for (const l of langs) {
+    boards[l] = { week: await board(l, 7), all: await board(l, null) }
+    agents[l] = { week: await call('agent_board', { p_lang: l, p_days: 7 }), all: await call('agent_board', { p_lang: l, p_days: null }) }
+  }
+  return { live: true, entries, boards, agents, progress: await call('progress', {}) }
 }
 
 export function writeData(dir, data, words, now = new Date()) {
@@ -69,7 +73,7 @@ export function writeData(dir, data, words, now = new Date()) {
   }
   put('words.json', words.map(({ id, headword, pos, gloss, topic }) => ({ id, en: headword, pos, meaning: gloss, topic })))
   put('progress.json', data.progress)
-  put('leaderboard.json', { people: data.boards, agents: [] })
+  put('leaderboard.json', { people: data.boards, agents: data.agents })
   put('manifest.json', { name: 'NdeSho core', format: 1, licence: 'MIT', updated: now.toISOString(), live: data.live, entries: counts, words: words.length })
 }
 

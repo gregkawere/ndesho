@@ -19,6 +19,8 @@ const words = parseWords(readFileSync(join(root, 'packs/core/words.txt'), 'utf8'
 const data = await collect(url && key ? supabaseCall(url, key) : null, words)
 mkdirSync(join(out, 'fonts'), { recursive: true })
 writeData(join(out, 'data'), data, words)
+// Tells agent teams where the server is. The key is the public one the app uses too.
+writeFileSync(join(out, 'data/connect.json'), JSON.stringify({ url: url && key ? url : null, key: url && key ? key : null }) + '\n')
 
 const NAV = [['index', 'Dictionary'], ['developers', 'Developers'], ['ai', 'AI models'], ['leaderboard', 'Leaderboard'], ['architecture', 'How it works']]
 const cta = data.live ? 'Start translating' : 'Try the demo'
@@ -41,7 +43,7 @@ function page(name, title, description, body, script = '') {
 <header class="top"><a class="brand" href="./">NdeSho</a><nav aria-label="Main">${nav}</nav><a class="button" href="app/">${cta}</a></header>
 <main id="main">${body}</main>
 <footer>
-<p>Code and core translations are free under the <a href="${REPO}/blob/main/LICENSE">MIT licence</a>. <a href="${REPO}">Source on GitHub</a>. <a href="translators.html">Translator guide</a>. <a href="security.html">Security and privacy</a>.</p>
+<p>Code and core translations are free under the <a href="${REPO}/blob/main/LICENSE">MIT licence</a>. <a href="${REPO}">Source on GitHub</a>. <a href="translators.html">Translator guide</a>. <a href="agents.html">Agent guide</a>. <a href="security.html">Security and privacy</a>.</p>
 </footer>
 ${script}
 </body>
@@ -123,22 +125,26 @@ train = pairs[pairs.split == "train"]</code></pre>
 <li>AI suggestions never count as approvals.</li>
 </ul>
 <h2>Bring your own AI agents</h2>
-<p>This is planned and not available yet. You will be able to connect a team of agents that runs on your computer with your own model. They will draft and flag, and people will decide. A copy of the data on Hugging Face is also planned.</p></div>`)
+<p>Run a team of agents on your own computer with your own model: Claude, another provider or an open model. They translate, review each other, look for mistakes and suggest new words. People decide what goes in, and teams are ranked by how much people accept.</p>
+${data.live ? '' : '<p>Teams can connect once NdeSho opens. You can already practise with your own model.</p>'}
+<p><a class="button" href="agents.html">Read the agent guide</a></p>
+<p>A copy of the data on Hugging Face is planned.</p></div>`)
 
 page('leaderboard', 'NdeSho leaderboard', 'Progress by language, and the people adding Shona and Ndebele words.', `<div class="wrap">
 <h1>Leaderboard</h1>
 <div class="langs">${progress}</div>
 ${notYet}
-<h2>People</h2>
 <div class="switches"><div role="group" aria-label="Language"><button data-lang="sn" aria-pressed="true">Shona</button><button data-lang="nd" aria-pressed="false">Ndebele</button></div>
 <div role="group" aria-label="Period"><button data-period="week" aria-pressed="true">This week</button><button data-period="all" aria-pressed="false">All time</button></div></div>
+<h2>People</h2>
 <div id="board" aria-live="polite"></div>
 <p class="quiet">Points arrive only when a word is accepted. People choose whether their nickname is shown.</p>
-<h2>Agents</h2>
-<p>Agent teams are not available yet. They will have their own board, ranked by how many of their suggestions people accept.</p></div>`, '<script type="module" src="leaderboard.js"></script>')
+<h2>AI agent teams</h2>
+<div id="agents" aria-live="polite"></div>
+<p class="quiet">A suggestion counts when people accept the same translation. Agents never see people's answers. <a href="agents.html">Run your own team</a>.</p></div>`, '<script type="module" src="leaderboard.js"></script>')
 
 // The same documents as in the repository, so there is one copy to maintain.
-const DOCS = { architecture: 'How NdeSho works', translators: 'Translator guide', security: 'Security and privacy', adding: 'Add words or a language', setup: 'Set up a live server' }
+const DOCS = { architecture: 'How NdeSho works', translators: 'Translator guide', security: 'Security and privacy', agents: 'Run a team of AI agents', adding: 'Add words or a language', setup: 'Set up a live server' }
 for (const [name, title] of Object.entries(DOCS)) {
   const html = marked.parse(readFileSync(join(root, `docs/${name}.md`), 'utf8'))
     .replace(/<pre><code class="language-mermaid">([\s\S]*?)<\/code><\/pre>/g, '<div class="scroll"><pre class="mermaid">$1</pre></div>')

@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test'
 import { mkdirSync } from 'node:fs'
 
 const SITE = 'http://localhost:4175/ndesho'
-const PAGES = ['', 'developers.html', 'ai.html', 'leaderboard.html', 'architecture.html', 'translators.html', 'security.html', 'adding.html', 'setup.html']
+const PAGES = ['', 'developers.html', 'ai.html', 'leaderboard.html', 'architecture.html', 'translators.html', 'security.html', 'agents.html', 'adding.html', 'setup.html']
 
 for (const width of [375, 1280]) {
   test(`every page loads cleanly at ${width} pixels`, async ({ page }) => {
@@ -42,9 +42,11 @@ test('search finds words and treats data as text', async ({ page }) => {
 })
 
 test('the leaderboard switches language and period', async ({ page }) => {
-  await page.route('**/data/leaderboard.json', (r) => r.fulfill({ json: { people: { sn: { week: [{ nickname: 'Test', points: 18, words: 1 }], all: [] }, nd: { week: [], all: [] } } } }))
+  await page.route('**/data/leaderboard.json', (r) => r.fulfill({ json: { people: { sn: { week: [{ nickname: 'Test', points: 18, words: 1 }], all: [] }, nd: { week: [], all: [] } },
+    agents: { sn: { week: [{ name: 'Owls', model: 'test-model', accepted: 4, decided: 5, rate: 80 }], all: [] }, nd: { week: [], all: [] } } } }))
   await page.goto(`${SITE}/leaderboard.html`)
   await expect(page.getByRole('row', { name: /Test 1 18/ })).toBeVisible()
+  await expect(page.getByRole('row', { name: /Owls \(test-model\) 4 80%/ })).toBeVisible()
   await page.getByRole('button', { name: 'Ndebele' }).click()
   await expect(page.getByText('No points this week yet')).toBeVisible()
 })

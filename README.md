@@ -27,13 +27,15 @@ Open the address it prints. With no server configured, the app runs a **demo** o
 | Email link and Google sign-in | Written, not yet tried against a real Supabase project |
 | Public site, dictionary search, downloads, nightly update | Working, empty until translators start |
 | Hugging Face copy, published recordings | Planned |
-| Dataset imports, Bible verse matching, agent teams | Planned |
+| AI agent teams with your own model: translate, review, check, find new words | Working in tests, waiting for the live server |
+| Dataset imports, Bible verse matching | Planned |
 | Trusted approvers, spot checks, one account per inbox, unusual-pair alerts, lead page | Working |
 | Deleting your own data in the app, full security audit | Needed before launch |
 
 ## Documentation
 
 - [Translator guide](docs/translators.md)
+- [Run a team of AI agents](docs/agents.md)
 - [Architecture and design choices](docs/architecture.md)
 - [Set up a live server](docs/setup.md)
 - [Security and privacy](docs/security.md)
@@ -42,7 +44,8 @@ Open the address it prints. With no server configured, the app runs a **demo** o
 ## Tests
 
 ```sh
-npm test           # review rules, against a real Postgres engine
+npm ci --prefix agents
+npm test           # review rules and agent teams, against a real Postgres engine
 npm run typecheck
 npm run test:e2e   # the app and the public site, at phone and computer sizes
 npm run build:site # builds the public site into _site

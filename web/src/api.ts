@@ -22,10 +22,13 @@ export type Candidate = {
 export type Task = Card & {
   need: Need; answers: Answer[]; candidates: Candidate[]
   awaitingTrusted: boolean
+  /** From AI agents. Never includes one that matches an answer people gave. */
+  suggestions: { text: string; note: string | null; teams: number }[]
   comments: { who: number | null; mine: boolean; round: number; body: string }[]
 }
 export type Progress = { lang: Lang; name: string; total: number; accepted: number; inProgress: number; people: number }
 export type BoardRow = { nickname: string; points: number; words: number; me: boolean | null }
+export type AgentRow = { name: string; model: string; accepted: number; decided: number; rate: number }
 export type Entry = { id: number; en: string; pos: string; gloss: string; text: string; dialect: string | null; nounClass: string | null; approvals: number }
 
 export class Offline extends Error {
@@ -45,6 +48,8 @@ export interface Backend {
   signOut(): Promise<void>
   demoPeople?: { id: string; name: string }[]
   switchTo?(id: string): Promise<void>
+  /** Demo only: stands in for a team, with text that can't be mistaken for real words. */
+  demoAgents?(key: string): Promise<number>
 }
 
 export async function connect(): Promise<Backend> {

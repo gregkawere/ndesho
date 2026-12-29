@@ -12,6 +12,7 @@ async function build() {
   await db.exec(sql('migrations/002_storage.sql'))
   await db.exec(sql('migrations/003_release.sql'))
   await db.exec(sql('migrations/004_trust.sql'))
+  await db.exec(sql('migrations/005_agents.sql'))
   return db.dumpDataDir('none')
 }
 
